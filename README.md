@@ -25,9 +25,9 @@ How to use the project.
 
 ## Changelog
 ### Version 1.0.0
-- **Release Date:** 2024-07-11
+- **Release Date:** 2024-07-26
 - **Changes:**
-  - project management before changes.
+  - FBR Tax management .
   <!-- - Improved performance of Y.
   - Fixed bug Z. -->
 
