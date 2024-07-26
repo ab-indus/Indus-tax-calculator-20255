@@ -524,7 +524,7 @@
         </li>
         @endcan
 
-        @can('calculator')
+        @can('tax')
         <li class="nav-item menu-items">
           <a class="nav-link" data-toggle="collapse" href="#auth1234" aria-expanded="false" aria-controls="auth1234">
             <span class="menu-icon">
