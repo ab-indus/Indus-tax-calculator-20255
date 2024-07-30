@@ -1235,7 +1235,7 @@ $(document).ready(function() {
         {{-- step2 card end --}}
 
         {{-- step8 card --}}
-                <div class="card" id="Step8" style="display: block">
+                <div class="card" id="Step8" style="display: none">
                     <div class="card-body">
                         <h4 class="card-title">Business Expenses</h4>
                         {{-- <p class="card-description"> </p> --}}
@@ -1496,8 +1496,14 @@ $(document).ready(function() {
 
             $("#btn2").click(function() {
                 $("#Step2").hide();
+                $("#Step8").show();
+            });
+
+            $("#btn8").click(function() {
+                $("#Step8").hide();
                 $("#Step3").show();
             });
+
 
             $("#btn3").click(function() {
                 $("#Step3").hide();
@@ -1508,15 +1514,23 @@ $(document).ready(function() {
                 $("#Step4").hide();
                 $("#Step5").show();
             });
+
             // back conditions
             $("#btn12").click(function() {
                 $("#Step2").hide();
                 $("#step1").show();
             });
-            $("#btn13").click(function() {
-                $("#Step3").hide();
+
+            $("#btn18").click(function() {
+                $("#Step8").hide();
                 $("#Step2").show();
             });
+
+            $("#btn13").click(function() {
+                $("#Step3").hide();
+                $("#Step8").show();
+            });
+
             $("#btn14").click(function() {
                 $("#Step4").hide();
                 $("#Step3").show();
