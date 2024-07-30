@@ -713,6 +713,7 @@ $(document).ready(function() {
                             </div>
                         </div>
                     </div>
+
                 </div>
 
                 <!-- Pension Section -->
@@ -746,6 +747,37 @@ $(document).ready(function() {
                             </div>
                         </div>
                     </div>
+                </div>
+
+                <!-- business Section -->
+                <div class="row" id="business-section">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="d-flex align-items-center">
+                                <input type="radio" id="business_yes" name="business_yes" value="yes" onclick="toggleBusinessFields()">
+                                <label class="ml-2">Business</label>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div id="business-fields" style="display: none;">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="">Total Annual Business</label>
+                                    <input type="number" class="form-control" name="total_annual_business">
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="">Total Business Tax Withheld</label>
+                                    <input type="number" class="form-control" name="total_business_tax_withheld">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
                 </div>
 
                 <!-- Commissions Section -->
@@ -1465,6 +1497,27 @@ $(document).ready(function() {
         var fields = document.getElementById('salary-fields');
         var salaryFieldsTax = document.getElementById('salary-fields-tax');
         var radioButton = document.getElementById('salary_yes');
+        
+
+
+        if (fields.style.display === 'none' || fields.style.display === '') {
+            fields.style.display = 'block';
+            radioButton.checked = true;
+
+            salaryFieldsTax.style.display = 'block';
+
+        } else {
+            fields.style.display = 'none';
+            radioButton.checked = false;
+            salaryFieldsTax.style.display = 'none';
+
+        }
+    }
+
+    function toggleBusinessFields() {
+        var fields = document.getElementById('business-fields');
+        var salaryFieldsTax = document.getElementById('business-fields-tax');
+        var radioButton = document.getElementById('business_yes');
         
 
 

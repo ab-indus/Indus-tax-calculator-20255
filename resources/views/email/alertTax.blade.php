@@ -73,6 +73,10 @@
                 <li><strong>CNIC:</strong> {{ $mailData['cnic'] }}</li>
                 <li><strong>Total Annual Salary:</strong> {{ $mailData['total_annual_salary'] }}</li>
                 <li><strong>Total Salary Tax Withheld:</strong> {{ $mailData['total_salary_tax_withheld'] }}</li>
+
+                <li><strong>Total Annual Business:</strong> {{ $mailData['total_annual_business'] }}</li>
+                <li><strong>Total Business Tax Withheld:</strong> {{ $mailData['total_business_tax_withheld'] }}</li>
+
                 <li><strong>Annual Pension (One Source):</strong> {{ $mailData['annual_pension_one_source'] }}</li>
                 <li><strong>Pension (Another Source):</strong> {{ $mailData['pension_another_source'] }}</li>
                 <li><strong>Pension Tax Withheld:</strong> {{ $mailData['pension_tax_withheld'] }}</li>

@@ -54,7 +54,11 @@ class TaxFormController extends Controller
             'email' => 'nullable|string|max:255',
             'cnic' => 'nullable|string|max:255',
             'total_annual_salary' => 'nullable|numeric',
+            'total_business_tax_withheld' => 'nullable|numeric',
+
+            'total_annual_business' => 'nullable|numeric',
             'total_salary_tax_withheld' => 'nullable|numeric',
+
             'annual_pension_one_source' => 'nullable|numeric',
             'pension_another_source' => 'nullable|numeric',
             'pension_tax_withheld' => 'nullable|numeric',

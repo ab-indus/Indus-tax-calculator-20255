@@ -57,7 +57,7 @@
       
 
         <h4 class="card-title">FBR Tax </h4>
-         <p class="card-description">2022-2023 Tax Year </p>
+         <p class="card-description">2022-2023 Tax Year</p>
 
           <br>
 
@@ -133,6 +133,20 @@
                         <input type="number" value="{{ $data['total_salary_tax_withheld'] ?? '' }}" class="form-control"  name="SalaryHeld">
                     </td>
                     <td><input type="number" class="form-control" name="Detail"></td>
+                    <td></td>
+
+                </tr>
+
+
+                <tr>
+                    <td>Total Business</td>
+                    <td>
+                        <input type="number" value="{{ $data['total_annual_business'] ?? '' }}" class="form-control"  name="TotalBusiness">
+                    </td>
+                    <td>
+                        <input type="number" value="{{ $data['total_business_tax_withheld'] ?? '' }}" class="form-control"  name="BusinessHeld">
+                    </td>
+                    <td><input type="number" class="form-control" name="BusinessDetail"></td>
                     <td></td>
 
                 </tr>

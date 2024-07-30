@@ -161,6 +161,10 @@ class TaxCalculatorController extends Controller
             'email' => 'nullable|string',
             'TotalSalary' => 'nullable|numeric',
             'SalaryHeld' => 'nullable|numeric',
+
+            'TotalBusiness' => 'nullable|numeric',
+            'BusinessHeld' => 'nullable|numeric',
+
             'CommissionLife' => 'nullable|numeric',
             'CommissionLifeHeld' => 'nullable|numeric',
             'CommissionNoLife' => 'nullable|numeric',
@@ -200,6 +204,10 @@ class TaxCalculatorController extends Controller
             'email' => $validatedData2['email'],
             'total_annual_salary' => $validatedData2['TotalSalary'],
             'total_salary_tax_withheld' => $validatedData2['SalaryHeld'],
+
+            'total_annual_business' => $validatedData2['TotalBusiness'],
+            'total_business_tax_withheld' => $validatedData2['BusinessHeld'],
+
             'commission_life' => $validatedData2['CommissionLife'],
             'commission_life_held' => $validatedData2['CommissionLifeHeld'],
             'commission_non_life' => $validatedData2['CommissionNoLife'],
@@ -335,6 +343,10 @@ class TaxCalculatorController extends Controller
 
         $salary = $validatedData['TotalSalary'];
         $salaryHeld = $validatedData['SalaryHeld'];
+
+        $TotalBusiness = $validatedData2['TotalBusiness'];
+        $BusinessHeld = $validatedData2['BusinessHeld'];
+
         $Commissions = $validatedData['Commissions'];
         $CommissionsHeld = $validatedData['CommissionsHeld'];
         $taxFiler = $validatedData['taxFiler'];
@@ -561,6 +573,7 @@ class TaxCalculatorController extends Controller
         'RentalAg','RentalAgHeld','RentalAgRate',
         'AssetSale','AssetSaleHeld','AssetSaleType','AssetSaleRate',
         'ProfitInput','ProfitInputRate',
-        'LossInput','LossInputRate'));
+        'LossInput','LossInputRate',
+        'TotalBusiness','BusinessHeld',));
     }
 }

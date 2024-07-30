@@ -21,6 +21,10 @@ return new class extends Migration
             $table->string('email')->nullable();
             $table->decimal('total_annual_salary', 15, 2)->nullable();
             $table->decimal('total_salary_tax_withheld', 15, 2)->nullable();
+
+            $table->decimal('total_annual_business', 15, 2)->nullable();
+            $table->decimal('total_business_tax_withheld', 15, 2)->nullable();
+
             $table->decimal('annual_pension_one_source', 15, 2)->nullable();
             $table->decimal('pension_another_source', 15, 2)->nullable();
             $table->decimal('pension_tax_withheld', 15, 2)->nullable();

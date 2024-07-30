@@ -141,8 +141,47 @@
 
             </div>
 
+            {{--  Business div --}}
+                   <div class="row incomeDiv" @if(!empty($TotalBusiness )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label">Inflow Amount</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control income" name="income[]" value="{{ $TotalBusiness }}"  />
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="col-md-6">
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label">Type</label>
+                        <div class="col-sm-9">
+                            <select class="form-control type" name="type[]">
+                                
+                                <option value="Business"> Business</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+    
+                <div class="col-md-6">
+                    <div class="form-group row">
+                        <label class="col-sm-3 col-form-label">Tax Withheld</label>
+                        <div class="col-sm-9">
+                            <input type="number" class="form-control withheld" name="withheld[]" value="{{ $BusinessHeld }}" />
+                        </div>
+                    </div>
+                </div>
+              
+                <div class="col-12 mt-2">
+                    <h5>Result:</h5>
+                    <p class="taxAmount"></p>
+                </div>
+    
+            </div>
+            {{-- Business div end --}}
+
             {{-- start --}}
-                  {{--  Pension div --}}
+            {{--  Pension div --}}
                   <div class="row incomeDiv" @if(!empty($Pension )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">Inflow Amount</label>
@@ -180,6 +219,9 @@
     
             </div>
             {{-- Pension div end --}}
+
+
+
 
             {{--  commission div --}}
             <div class="row incomeDiv" @if(!empty($Commissions )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">

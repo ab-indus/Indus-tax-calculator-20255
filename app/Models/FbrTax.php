@@ -10,7 +10,9 @@ class FbrTax extends Model
     use HasFactory;
     protected $fillable = [
         'name', 'cnic', 'fbr_password', 'cell_number', 'email',
-        'total_annual_salary', 'total_salary_tax_withheld', 'annual_pension_one_source', 
+        'total_annual_salary', 'total_salary_tax_withheld',
+        'total_annual_business', 'total_business_tax_withheld',
+         'annual_pension_one_source', 
         'pension_another_source', 'pension_tax_withheld', 'total_annual_commissions_life', 
         'tax_withheld_life', 'total_annual_commissions_non_life', 'tax_withheld_non_life', 
         'total_annual_commissions_advertising', 'tax_withheld_advertising', 
