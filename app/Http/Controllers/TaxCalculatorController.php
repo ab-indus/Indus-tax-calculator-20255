@@ -164,6 +164,8 @@ class TaxCalculatorController extends Controller
 
             'TotalBusiness' => 'nullable|numeric',
             'BusinessHeld' => 'nullable|numeric',
+            'ProfitInput' => 'nullable|numeric',
+            
 
             'CommissionLife' => 'nullable|numeric',
             'CommissionLifeHeld' => 'nullable|numeric',
@@ -205,8 +207,11 @@ class TaxCalculatorController extends Controller
             'total_annual_salary' => $validatedData2['TotalSalary'],
             'total_salary_tax_withheld' => $validatedData2['SalaryHeld'],
 
-            'total_annual_business' => $validatedData2['TotalBusiness'],
+            // 'total_annual_business' => $validatedData2['TotalBusiness'],
             'total_business_tax_withheld' => $validatedData2['BusinessHeld'],
+            'ProfitInput' => $validatedData2['TotalBusiness'],
+
+            
 
             'commission_life' => $validatedData2['CommissionLife'],
             'commission_life_held' => $validatedData2['CommissionLifeHeld'],
@@ -344,8 +349,13 @@ class TaxCalculatorController extends Controller
         $salary = $validatedData['TotalSalary'];
         $salaryHeld = $validatedData['SalaryHeld'];
 
-        $TotalBusiness = $validatedData2['TotalBusiness'];
-        $BusinessHeld = $validatedData2['BusinessHeld'];
+        // $TotalBusiness = $validatedData2['TotalBusiness'];
+        // $TotalBusiness = $validatedData2['ProfitInput'];
+        // $BusinessHeld = $validatedData2['BusinessHeld'];
+
+        $TotalBusiness =null;
+        $BusinessHeld = null;
+        
 
         $Commissions = $validatedData['Commissions'];
         $CommissionsHeld = $validatedData['CommissionsHeld'];
@@ -574,6 +584,7 @@ class TaxCalculatorController extends Controller
         'AssetSale','AssetSaleHeld','AssetSaleType','AssetSaleRate',
         'ProfitInput','ProfitInputRate',
         'LossInput','LossInputRate',
-        'TotalBusiness','BusinessHeld',));
+        'TotalBusiness','BusinessHeld',
+    ));
     }
 }

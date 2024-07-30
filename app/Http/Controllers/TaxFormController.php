@@ -13,6 +13,7 @@ use App\Mail\UserSubmitted;
 use App\Mail\AlertToUs;
 use Illuminate\Support\Facades\Mail;
 use App\Models\Setting;
+use App\Models\FbrExpense;
 
 
 use Illuminate\Http\Request;
@@ -136,6 +137,30 @@ class TaxFormController extends Controller
         $model->save();
         $validatedData['id'] = $model->id;
 
+        // Handling expenses
+        $expenseCount = (int) $request->input('expenseCount', 0);
+
+        for ($i = 0; $i < $expenseCount; $i++) {
+            // Get the expense and expenseType values
+            $expense = $request->input("expense_$i");
+            $expenseType = $request->input("expenseType_$i");
+
+            // Check if the expense or expenseType is not empty
+            if ($expense || $expenseType) {
+                // Create a new FbrExpense model instance
+                $fbrExpense = new FbrExpense([
+                    'fbr_tax_id' => $model->id,
+                    'expense' => $expense,
+                    'expenseType' => $expenseType,
+                ]);
+                $fbrExpense->save();
+            }
+        }
+
+        // Sum all the expenses for the created FbrTax record
+        $totalExpense = FbrExpense::where('fbr_tax_id', $model->id)->sum('expense');
+
+
         // Send the email to the user's email
         // Send the email to the indus's email
         $recipients = ['info@indus-bpo.com', 'notforhome55@gmail.com', 'indusbpo2024@gmail.com'];
@@ -173,7 +198,7 @@ class TaxFormController extends Controller
 
         $data = FbrTax::find($model->id);
         $data2 = $request->all();
-        return view('tax_forms.TaxForm2', compact('data','data2')); // Replace with your desired route
+        return view('tax_forms.TaxForm2', compact('data','data2','totalExpense')); // Replace with your desired route
     }
 
     

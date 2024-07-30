@@ -765,7 +765,7 @@ $(document).ready(function() {
                         <div class="row">
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="">Total Annual Business</label>
+                                    <label for="">Business Sales</label>
                                     <input type="number" class="form-control" name="total_annual_business">
                                 </div>
                             </div>
@@ -1234,6 +1234,70 @@ $(document).ready(function() {
         </div>
         {{-- step2 card end --}}
 
+        {{-- step8 card --}}
+                <div class="card" id="Step8" style="display: block">
+                    <div class="card-body">
+                        <h4 class="card-title">Business Expenses</h4>
+                        {{-- <p class="card-description"> </p> --}}
+        
+                        <!-- Bank Accounts Balance Section -->
+                        <div id="expenses-container">
+                            <div class="row" id="expense-section">
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Expense</label>
+                                        <input type="number" class="form-control" name="expense_0" id="expense_0">
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Expense Type</label>
+                                        <select class="form-control" id="expenseType_0" name="expenseType_0">
+                                            <option value="unselected">Select Expense</option>
+                                            <option value="Rent">Rent</option>
+                                            <option value="Rates/ taxes / Cess">Rates/ taxes / Cess</option>
+                                            <option value="Salaries / Wages">Salaries / Wages</option>
+                                            <option value="Travelling / Vehicle Maintenance">Travelling / Vehicle Maintenance</option>
+                                            <option value="Electricity / Water / Gas">Electricity / Water / Gas</option>
+                                            <option value="Communication">Communication</option>
+                                            <option value="Repair / Maintenance">Repair / Maintenance</option>
+                                            <option value="Stationery / Office Supplies">Stationery / Office Supplies</option>
+                                            <option value="Advertisement / Publicity / Promotion">Advertisement / Publicity / Promotion</option>
+                                            <option value="Insurance">Insurance</option>
+                                            <option value="Professional Charges">Professional Charges</option>
+                                            <option value="Profit on debt / Mark up">Profit on debt / Mark up</option>
+                                            <option value="Donation / Charity">Donation / Charity</option>
+                                            <option value="Brokerage / Commission">Brokerage / Commission</option>
+                                            <option value="Other Indirect Expenses">Other Indirect Expenses</option>
+                                            <option value="Irrecoverable Debt written off">Irrecoverable Debt written off</option>
+                                            <option value="Obsolete Stock / Fixed Assets Written off">Obsolete Stock / Fixed Assets Written off</option>
+                                            <option value="Accounting Loss on sale of Intangibles Assets">Accounting Loss on sale of Intangibles Assets</option>
+                                            <option value="Contribution to Approved Gratuity, pension, superannuation funds">Contribution to Approved Gratuity, pension, superannuation funds</option>
+                                            <option value="Accounting loss on sale of Asset">Accounting loss on sale of Asset</option>
+                                            <option value="Accounting Amortization">Accounting Amortization</option>
+                                            <option value="Accounting Depreciation">Accounting Depreciation</option>
+                                        </select>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <button type="button" id="expenseAdd" class="btn btn-info mr-2">Add More Expense</button>
+                        
+                        <br>
+
+                        <input hidden id="expenseCount" name="expenseCount" type="number" value="0">
+        
+        
+                        <br>
+                        <div class="col-12 grid-margin">
+                            <button type="button" id="btn18" class="btn btn-info mr-2">Back </button>
+                            <button type="button" id="btn8" class="btn btn-primary mr-2">Next </button>
+                        </div>
+        
+                    </div>
+                </div>
+                {{-- step8 card end --}}
+
 
 
         {{-- step3 card --}}
@@ -1388,6 +1452,43 @@ $(document).ready(function() {
 
     <script>
         $(document).ready(function() {
+
+
+            // Function to clone the expense section
+            let expenseCount = 1; // Initialize a counter for unique IDs
+
+            // Function to clone the expense section
+            $('#expenseAdd').on('click', function() {
+                // Clone the first expense section
+                var clone = $('#expense-section').first().clone();
+
+                // Clear the input values
+                clone.find('input').val('');
+
+                // Reset the select box to the default value
+                clone.find('select').prop('selectedIndex', 0);
+
+                // Update the IDs and names of the cloned inputs and selects
+                clone.find('input').attr('id', 'expense_' + expenseCount);
+                clone.find('input').attr('name', 'expense_' + expenseCount);
+                clone.find('select').attr('id', 'expenseType_' + expenseCount);
+                clone.find('select').attr('name', 'expenseType_' + expenseCount);
+
+
+             
+                // Increment the counter
+                expenseCount++;
+                // Update the hidden expense count input field
+                $('#expenseCount').val(expenseCount);
+
+              
+
+                // Append the cloned section after the last expense section
+                $('#expenses-container').append(clone);
+            });
+
+
+
             $("#btn1").click(function() {
                 $("#step1").hide();
                 $("#Step2").show();

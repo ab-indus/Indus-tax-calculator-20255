@@ -377,9 +377,9 @@
            
 
                 <tr>
-                    <td>Profit or Loss </td>
+                    <td>Profit or Loss Business </td>
                     <td>
-                        <input type="number" class="form-control"  name="ProfitInput">
+                        <input type="number" class="form-control" value="{{ ($data['total_annual_business'] ?? 0) - $totalExpense }}"   name="ProfitInput">
                     </td>
                     <td>
                         <input type="number" class="form-control"  name="LossInput">
