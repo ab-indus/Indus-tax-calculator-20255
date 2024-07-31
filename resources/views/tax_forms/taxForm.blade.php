@@ -1243,12 +1243,29 @@ $(document).ready(function() {
                         <!-- Bank Accounts Balance Section -->
                         <div id="expenses-container">
                             <div class="row" id="expense-section">
+
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="">Expense</label>
                                         <input type="number" class="form-control" name="expense_0" id="expense_0">
                                     </div>
                                 </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="">Expense For</label>
+                                        <select class="form-control" id="expenseFor_0" name="expenseFor_0">
+                                            <option value="unselected">Select Expense</option>
+                                            <option value="Business Expense">Business Expense</option>
+                                            <option value="Freelance Pak Expense">Freelance Pak Expense</option>
+                                            <option value="Freelance Abroad Expense">Freelance Abroad Expense</option>
+
+
+                                        </select>
+                                        
+                                    </div>
+                                </div>
+
                                 <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="">Expense Type</label>
@@ -1469,12 +1486,18 @@ $(document).ready(function() {
                 clone.find('select').prop('selectedIndex', 0);
 
                 // Update the IDs and names of the cloned inputs and selects
+
                 clone.find('input').attr('id', 'expense_' + expenseCount);
                 clone.find('input').attr('name', 'expense_' + expenseCount);
-                clone.find('select').attr('id', 'expenseType_' + expenseCount);
-                clone.find('select').attr('name', 'expenseType_' + expenseCount);
+                // clone.find('select').attr('id', 'expenseType_' + expenseCount);
+                // clone.find('select').attr('name', 'expenseType_' + expenseCount);
 
+                clone.find('select#expenseFor_0').attr('id', 'expenseFor_' + expenseCount);
+                clone.find('select#expenseFor_0').attr('name', 'expenseFor_' + expenseCount);
+                clone.find('select#expenseType_0').attr('id', 'expenseType_' + expenseCount);
+                clone.find('select#expenseType_0').attr('name', 'expenseType_' + expenseCount);
              
+
                 // Increment the counter
                 expenseCount++;
                 // Update the hidden expense count input field

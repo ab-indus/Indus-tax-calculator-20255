@@ -198,7 +198,19 @@ class TaxCalculatorController extends Controller
         ]);
 
         $taxRecord = FbrTax::find($validatedData2['id']);
-        $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)->sum('expense');
+        // $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)->sum('expense');
+
+        $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        ->where('expenseFor', 'Business Expense')
+        ->sum('expense');
+
+        $FreelancePakExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        ->where('expenseFor', 'Freelance Pak Expense')
+        ->sum('expense');
+
+        $FreelanceAbroadExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        ->where('expenseFor', 'Freelance Abroad Expense')
+        ->sum('expense');
 
 
         $taxRecord->update([
@@ -346,7 +358,7 @@ class TaxCalculatorController extends Controller
                      'type' => 'Loan To',
                  ]);
               }
-             }
+            }
 
 
         $salary = $validatedData['TotalSalary'];
@@ -587,7 +599,8 @@ class TaxCalculatorController extends Controller
         'AssetSale','AssetSaleHeld','AssetSaleType','AssetSaleRate',
         'ProfitInput','ProfitInputRate',
         'LossInput','LossInputRate',
-        'TotalBusiness','BusinessHeld','totalExpense',
+        'TotalBusiness','BusinessHeld','totalExpense', 
+        'FreelanceAbroadExpense', 'FreelancePakExpense'
     ));
     }
 }

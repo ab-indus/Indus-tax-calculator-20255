@@ -16,7 +16,7 @@
 
             <div class="row">
 
-                <div class="col-md-6">
+                {{-- <div class="col-md-6">
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">Tax Filer </label>
                         <div class="col-sm-9">
@@ -27,7 +27,7 @@
                             </select>
                         </div>
                     </div>
-                </div>
+                </div> --}}
 
             </div>
             @endauth
@@ -419,11 +419,31 @@
             {{-- CommissionOther div end --}}
 
             {{--  FreelancePak div --}}
-                    <div class="row incomeDiv" @if(!empty($FreelancePak )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
+                 <div class="row incomeDiv" @if(!empty($FreelancePak )) style="display:block;" @else style="display:none;" @endif>                
+                        
+                     <div class="col-md-6">
                         <div class="form-group row">
-                            <label class="col-sm-3 col-form-label">Inflow Amount</label>
+                            <label class="col-sm-3 col-form-label">Freelance Pak Earning</label>
                             <div class="col-sm-9">
-                                <input type="number" class="form-control income" name="income[]" value="{{ $FreelancePak }}"  />
+                                <input type="number" class="form-control " name="" value="{{ $FreelancePak }}"  />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Freelance Pak Expenses</label>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control " name="" value="{{ $FreelancePakExpense }}"  />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Freelance Pak Income</label>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control income" name="income[]" value="{{ $FreelancePak - $FreelancePakExpense }}"  />
                             </div>
                         </div>
                     </div>
@@ -458,15 +478,36 @@
             {{-- FreelancePak div end --}}
 
             {{--  FreelanceOut div --}}
-                        <div class="row incomeDiv" @if(!empty($FreelanceOut )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
+                    <div class="row incomeDiv" @if(!empty($FreelanceOut )) style="display:block;" @else style="display:none;" @endif>                
+                            
+                        <div class="col-md-6">
                             <div class="form-group row">
-                                <label class="col-sm-3 col-form-label">Inflow Amount</label>
+                                <label class="col-sm-3 col-form-label">Freelance Abroad Earning</label>
                                 <div class="col-sm-9">
-                                    <input type="number" class="form-control income" name="income[]" value="{{ $FreelanceOut }}"  />
+                                    <input type="number" class="form-control" name="" value="{{ $FreelanceOut }}"  />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Freelance Abroad Expenses</label>
+                                <div class="col-sm-9">
+                                    <input type="number" class="form-control" name="" value="{{ $FreelanceAbroadExpense }}"  />
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Freelance Abroad Income</label>
+                                <div class="col-sm-9">
+                                    <input type="number" class="form-control income" name="income[]" value="{{ $FreelanceOut - $FreelanceAbroadExpense  }}"  />
                                 </div>
                             </div>
                         </div>
             
+
                         <div class="col-md-6">
                             <div class="form-group row">
                                 <label class="col-sm-3 col-form-label">Type</label>

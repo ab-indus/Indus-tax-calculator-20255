@@ -144,6 +144,7 @@ class TaxFormController extends Controller
             // Get the expense and expenseType values
             $expense = $request->input("expense_$i");
             $expenseType = $request->input("expenseType_$i");
+            $expenseFor = $request->input("expenseFor_$i");
 
             // Check if the expense or expenseType is not empty
             if ($expense || $expenseType) {
@@ -152,13 +153,23 @@ class TaxFormController extends Controller
                     'fbr_tax_id' => $model->id,
                     'expense' => $expense,
                     'expenseType' => $expenseType,
+                    'expenseFor' => $expenseFor,
+
                 ]);
                 $fbrExpense->save();
             }
         }
 
         // Sum all the expenses for the created FbrTax record
-        $totalExpense = FbrExpense::where('fbr_tax_id', $model->id)->sum('expense');
+
+        // $totalExpense = FbrExpense::where('fbr_tax_id', $model->id)->sum('expense');
+        $totalExpense = FbrExpense::where('fbr_tax_id', $model->id)
+        ->where('expenseFor', 'Business Expense')
+        ->sum('expense');
+
+        // $totalFreelanceExpense = FbrExpense::where('fbr_tax_id', $model->id)
+        // ->where('expenseFor', 'Freelance Expense')
+        // ->sum('expense');
 
 
         // Send the email to the user's email

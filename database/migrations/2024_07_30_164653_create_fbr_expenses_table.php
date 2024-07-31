@@ -18,6 +18,8 @@ return new class extends Migration
             // Additional fields can be added here
             $table->integer('expense')->nullable();
             $table->string('expenseType')->nullable();
+            $table->string('expenseFor')->nullable();
+
 
             $table->timestamps();
         });

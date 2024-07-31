@@ -11,7 +11,7 @@ class FbrExpense extends Model
        // Define the fillable fields
        protected $fillable = [
         'fbr_tax_id',
-        'expense','expenseType'
+        'expense','expenseType' , 'expenseFor'
     ];
 
     // Define the relationship with the FbrTax model
