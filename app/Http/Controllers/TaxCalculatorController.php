@@ -5,6 +5,7 @@ use App\Models\FbrTax;
 use App\Models\Asset;
 use App\Models\FbrBank;
 use App\Models\FbrLoan;
+use App\Models\FbrExpense;
 
 
 
@@ -197,6 +198,8 @@ class TaxCalculatorController extends Controller
         ]);
 
         $taxRecord = FbrTax::find($validatedData2['id']);
+        $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)->sum('expense');
+
 
         $taxRecord->update([
             'name' => $validatedData2['name'],
@@ -349,12 +352,12 @@ class TaxCalculatorController extends Controller
         $salary = $validatedData['TotalSalary'];
         $salaryHeld = $validatedData['SalaryHeld'];
 
-        // $TotalBusiness = $validatedData2['TotalBusiness'];
+        $TotalBusiness = $validatedData2['TotalBusiness'];
         // $TotalBusiness = $validatedData2['ProfitInput'];
-        // $BusinessHeld = $validatedData2['BusinessHeld'];
+        $BusinessHeld = $validatedData2['BusinessHeld'];
 
-        $TotalBusiness =null;
-        $BusinessHeld = null;
+        // $TotalBusiness =null;
+        // $BusinessHeld = null;
         
 
         $Commissions = $validatedData['Commissions'];
@@ -584,7 +587,7 @@ class TaxCalculatorController extends Controller
         'AssetSale','AssetSaleHeld','AssetSaleType','AssetSaleRate',
         'ProfitInput','ProfitInputRate',
         'LossInput','LossInputRate',
-        'TotalBusiness','BusinessHeld',
+        'TotalBusiness','BusinessHeld','totalExpense',
     ));
     }
 }

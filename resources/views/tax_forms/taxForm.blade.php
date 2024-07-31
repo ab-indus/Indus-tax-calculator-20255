@@ -1285,7 +1285,7 @@ $(document).ready(function() {
                         
                         <br>
 
-                        <input hidden id="expenseCount" name="expenseCount" type="number" value="0">
+                        <input hidden id="expenseCount" name="expenseCount" type="number" value="1">
         
         
                         <br>
@@ -1473,7 +1473,6 @@ $(document).ready(function() {
                 clone.find('input').attr('name', 'expense_' + expenseCount);
                 clone.find('select').attr('id', 'expenseType_' + expenseCount);
                 clone.find('select').attr('name', 'expenseType_' + expenseCount);
-
 
              
                 // Increment the counter

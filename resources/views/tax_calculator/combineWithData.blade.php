@@ -142,7 +142,7 @@
             </div>
 
             {{--  Business div --}}
-                   <div class="row incomeDiv" @if(!empty($TotalBusiness )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
+                   {{-- <div class="row incomeDiv" @if(!empty($TotalBusiness )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
                     <div class="form-group row">
                         <label class="col-sm-3 col-form-label">Inflow Amount</label>
                         <div class="col-sm-9">
@@ -177,7 +177,7 @@
                     <p class="taxAmount"></p>
                 </div>
     
-            </div>
+            </div> --}}
             {{-- Business div end --}}
 
             {{-- start --}}
@@ -698,32 +698,56 @@
 
 
     {{--  ProfitInput div --}}
-            <div class="row incomeDiv" @if(!empty($ProfitInput )) style="display:block;" @else style="display:none;" @endif>                <div class="col-md-6">
+        <div class="row incomeDiv" @if(!empty($ProfitInput )) style="display:block;" @else style="display:none;" @endif>
+                
+            <div class="col-md-6">
                 <div class="form-group row">
-                    <label class="col-sm-3 col-form-label">Inflow Amount</label>
+                    <label class="col-sm-3 col-form-label">Business Sales</label>
                     <div class="col-sm-9">
-                        <input type="number" class="form-control income" name="income[]" value="{{ $ProfitInput }}"  />
+                        <input type="number" class="form-control " name="" value="{{ $TotalBusiness }}"  />
                     </div>
                 </div>
+
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label">Business Expenses</label>
+                    <div class="col-sm-9">
+                        <input type="number" class="form-control " name="" value="{{ $totalExpense }}"  />
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+                <div class="form-group row">
+                    <label class="col-sm-3 col-form-label">Business Income/Profit</label>
+                    <div class="col-sm-9">
+                        <input type="number" class="form-control income" name="income[]" value="{{ $TotalBusiness - $totalExpense }}"  />
+                    </div>
+                </div>
+
             </div>
     
-            <div class="col-md-6">
+            {{-- <div class="col-md-6">
                 <div class="form-group row">
                     <label class="col-sm-3 col-form-label">Type</label>
                     <div class="col-sm-9">
-                        <select class="form-control type" name="type[]">
-                            
-                            <option value="{{$ProfitInputRate}}">Profit </option>
-                        </select>
+                      
                     </div>
                 </div>
-            </div>
+            </div> --}}
+            <select hidden class="form-control type" name="type[]">
+                            
+                <option value="Business">Profit </option>
+            </select>
     
             <div class="col-md-6">
                 <div class="form-group row">
                     <label class="col-sm-3 col-form-label">Tax Withheld</label>
                     <div class="col-sm-9">
-                        <input type="number" class="form-control withheld" name="withheld[]" value="" />
+                        <input type="number" class="form-control withheld" name="withheld[]" value="{{$BusinessHeld}}" />
                     </div>
                 </div>
             </div>
