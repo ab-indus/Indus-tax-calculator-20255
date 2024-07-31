@@ -1237,7 +1237,7 @@ $(document).ready(function() {
         {{-- step8 card --}}
                 <div class="card" id="Step8" style="display: none">
                     <div class="card-body">
-                        <h4 class="card-title">Business Expenses</h4>
+                        <h4 class="card-title"> Expenses</h4>
                         {{-- <p class="card-description"> </p> --}}
         
                         <!-- Bank Accounts Balance Section -->
@@ -1255,7 +1255,7 @@ $(document).ready(function() {
                                     <div class="form-group">
                                         <label for="">Expense For</label>
                                         <select class="form-control" id="expenseFor_0" name="expenseFor_0">
-                                            <option value="unselected">Select Expense</option>
+                                            <option value="unselected">Select Expense For</option>
                                             <option value="Business Expense">Business Expense</option>
                                             <option value="Freelance Pak Expense">Freelance Pak Expense</option>
                                             <option value="Freelance Abroad Expense">Freelance Abroad Expense</option>
@@ -1270,7 +1270,7 @@ $(document).ready(function() {
                                     <div class="form-group">
                                         <label for="">Expense Type</label>
                                         <select class="form-control" id="expenseType_0" name="expenseType_0">
-                                            <option value="unselected">Select Expense</option>
+                                            <option value="unselected">Select Expense Type</option>
                                             <option value="Rent">Rent</option>
                                             <option value="Rates/ taxes / Cess">Rates/ taxes / Cess</option>
                                             <option value="Salaries / Wages">Salaries / Wages</option>
@@ -1490,12 +1490,14 @@ $(document).ready(function() {
                 clone.find('input').attr('id', 'expense_' + expenseCount);
                 clone.find('input').attr('name', 'expense_' + expenseCount);
                 // clone.find('select').attr('id', 'expenseType_' + expenseCount);
-                // clone.find('select').attr('name', 'expenseType_' + expenseCount);
+                clone.find('select#expenseType_0').attr('name', 'expenseType_' + expenseCount);
+                clone.find('select#expenseFor_0').attr('name', 'expenseFor_' + expenseCount);
+
 
                 clone.find('select#expenseFor_0').attr('id', 'expenseFor_' + expenseCount);
-                clone.find('select#expenseFor_0').attr('name', 'expenseFor_' + expenseCount);
+                // clone.find('select#expenseFor_0').attr('name', 'expenseFor_' + expenseCount);
                 clone.find('select#expenseType_0').attr('id', 'expenseType_' + expenseCount);
-                clone.find('select#expenseType_0').attr('name', 'expenseType_' + expenseCount);
+                // clone.find('select#expenseType_0').attr('name', 'expenseType_' + expenseCount);
              
 
                 // Increment the counter
