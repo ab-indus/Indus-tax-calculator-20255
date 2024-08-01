@@ -88,8 +88,13 @@
                 <li><strong>Tax Withheld (Advertising):</strong> {{ $mailData['tax_withheld_advertising'] }}</li>
                 <li><strong>Total Annual Commissions (Other):</strong> {{ $mailData['total_annual_commissions_other'] }}</li>
                 <li><strong>Tax Withheld (Other):</strong> {{ $mailData['tax_withheld_other'] }}</li>
-                <li><strong>Total Income (Pakistan):</strong> {{ $mailData['total_income_pakistan'] }}</li>
-                <li><strong>Total Foreign Income:</strong> {{ $mailData['total_foreign_income'] }}</li>
+
+                <li><strong>Freelance Pak:</strong> {{ $mailData['total_income_pakistan'] }}</li>
+                <li><strong>Freelance Pak Tax Withheld:</strong> {{ $mailData['pak_withheld'] }}</li>
+
+                <li><strong>Freelance Foreign:</strong> {{ $mailData['total_foreign_income'] }}</li>
+                <li><strong>Freelance Foreign Tax Withheld:</strong> {{ $mailData['abroad_withheld'] }}</li>
+
                 <li><strong>Agricultural Rental Income:</strong> {{ $mailData['agricultural_rental_income'] }}</li>
                 <li><strong>Tax Withheld (Agricultural Rental):</strong> {{ $mailData['tax_withheld_agricultural_rental'] }}</li>
                 <li><strong>Other Rental Income:</strong> {{ $mailData['other_rental_income'] }}</li>
