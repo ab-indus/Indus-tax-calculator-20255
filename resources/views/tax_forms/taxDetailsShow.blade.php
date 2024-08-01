@@ -330,7 +330,7 @@
             <div class="col-md-3">
                 <div class="form-group">
                     <label for="freelance_pak_held">Freelance Pakistan Held</label>
-                    <input type="text" class="form-control" id="freelance_pak_held" value="{{ $taxForm->freelance_pak_held }}">
+                    <input type="text" class="form-control" id="freelance_pak_held" value="{{ $taxForm->pak_withheld }}">
                 </div>
             </div>
             <div class="col-md-3">
@@ -344,7 +344,7 @@
             <div class="col-md-3">
                 <div class="form-group">
                     <label for="freelance_out_held">Freelance Outside Pakistan Held</label>
-                    <input type="text" class="form-control" id="freelance_out_held" value="{{ $taxForm->freelance_out_held }}">
+                    <input type="text" class="form-control" id="freelance_out_held" value="{{ $taxForm->abroad_withheld }}">
                 </div>
             </div>
             <div class="col-md-3">
@@ -592,6 +592,36 @@
 
  </div></div>
  {{-- Loan card end --}}
+
+ <div class="card my-2" id="cloneILPContainer">
+    <div class="card-body">
+
+        <h4 class="card-title">Expense Details </h4>
+         <p class="card-description"></p>
+
+        <div class="table-responsive">
+         <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th><h6 class="card-title">Type</h6></th>
+                    <th><h6 class="card-title">Expense For</h6></th>
+                    <th><h6 class="card-title">Amount</h6></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($taxForm->expenses as $expense)
+                    <tr>
+                        <td>{{ $expense->expenseType }}</td>
+                        <td>{{ $expense->expenseFor }}</td>
+                        <td>{{ $expense->expense }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+        </div>
+
+ </div></div>
+ {{-- expense card end --}}
 
 
 
