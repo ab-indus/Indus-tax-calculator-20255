@@ -454,7 +454,7 @@
                             <div class="col-sm-9">
                                 <select class="form-control type" name="type[]">
                                     
-                                    <option value="{{$FreelancePakRate}}"> Freelance Pakistan</option>
+                                    <option value="Business"> Freelance Pakistan</option>
                                 </select>
                             </div>
                         </div>
@@ -515,7 +515,7 @@
                                 <div class="col-sm-9">
                                     <select class="form-control type" name="type[]">
                                         
-                                        <option value="{{$FreelanceOutRate}}"> {{$FreelanceOutType}}</option>
+                                        <option value="{{$abroad_rate}}"> {{$taxRecord->abroad_type}}</option>
                                     </select>
                                 </div>
                             </div>
@@ -525,7 +525,7 @@
                             <div class="form-group row">
                                 <label class="col-sm-3 col-form-label">Tax Withheld</label>
                                 <div class="col-sm-9">
-                                    <input type="number" class="form-control withheld" name="withheld[]" value=" {{ $taxRecord->abroad_withheld }}" />
+                                    <input type="number" class="form-control withheld" name="withheld[]" value="{{$taxRecord->abroad_withheld}}" />
                                     {{-- {{ $FreelanceOutHeld }} --}}
                                 </div>
                             </div>

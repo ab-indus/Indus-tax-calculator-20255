@@ -39,6 +39,7 @@ return new class extends Migration
             $table->decimal('total_income_pakistan', 15, 2)->nullable();
             $table->decimal('total_foreign_income', 15, 2)->nullable();
 
+            $table->string('abroad_type')->nullable();
             $table->decimal('pak_withheld', 15, 2)->nullable();
             $table->decimal('abroad_withheld', 15, 2)->nullable();
 

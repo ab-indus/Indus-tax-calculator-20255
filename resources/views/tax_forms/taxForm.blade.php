@@ -969,19 +969,32 @@ $(document).ready(function() {
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="total_foreign_income">Total Foreign Income</label>
                                     <input type="number" class="form-control" name="total_foreign_income">
                                 </div>
                             </div>
 
-                            <div class="col-md-6">
+                            <div class="col-md-4">
                                 <div class="form-group">
                                     <label for="">Tax Withheld</label>
                                     <input type="number" class="form-control" name="abroad_withheld">
                                 </div>
                             </div>
+
+                            <div class="col-md-4">
+                                <div class="form-group">
+                                    <label for="">Type</label>
+                                    <select class="form-control" id="abroad_type" name="abroad_type">
+                                        <option value="PSEB UnRegistrated">PSEB UnRegistrated</option>
+                                        <option value="PSEB Registrated">PSEB Registrated</option>
+                                        <option value="PSEB Exempted">PSEB Exempted</option>
+                                    </select>
+
+                                </div>
+                            </div>
+                       
 
                         </div>
 
@@ -1265,8 +1278,8 @@ $(document).ready(function() {
 
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="">Expense</label>
-                                        <input type="number" class="form-control" name="expense_0" id="expense_0">
+                                        <label for="">Expense Amount</label>
+                                        <input type="number" class="form-control expenseIncome" name="expense_0" id="expense_0">
                                     </div>
                                 </div>
 
@@ -1318,11 +1331,12 @@ $(document).ready(function() {
                             </div>
                         </div>
                         <button type="button" id="expenseAdd" class="btn btn-info mr-2">Add More Expense</button>
-                        
+
                         <br>
+                        
 
                         <input hidden id="expenseCount" name="expenseCount" type="number" value="1">
-        
+                        <br><p id="totalExpense"></p>
         
                         <br>
                         <div class="col-12 grid-margin">
@@ -1488,6 +1502,25 @@ $(document).ready(function() {
 
     <script>
         $(document).ready(function() {
+
+
+            // Function to calculate the total expense
+            function calculateTotalExpense() {
+                let totalExpense = 0;
+                $('.expenseIncome').each(function() {
+                    let value = parseFloat($(this).val());
+                    if (!isNaN(value)) {
+                        totalExpense += value;
+                    }
+                });
+                $('#totalExpense').text('Total Expense: ' + totalExpense);
+            }
+
+            // Event listener for changes in the input fields with class 'expenseIncome'
+            $(document).on('input', '.expenseIncome', calculateTotalExpense);
+
+            // Initial calculation of total expense when the page loads
+            $(document).ready(calculateTotalExpense);
 
 
             // Function to clone the expense section

@@ -128,6 +128,8 @@ class TaxFormController extends Controller
 
             'pak_withheld' => 'nullable|numeric',
             'abroad_withheld' => 'nullable|numeric',
+            'abroad_type' => 'nullable|string',
+
 
 
         ]);

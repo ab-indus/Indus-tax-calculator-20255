@@ -563,6 +563,17 @@ class TaxCalculatorController extends Controller
             $FreelancerRate = 0;
         }
 
+        $abroad_rate = 0;
+        $abroad_type = $taxRecord->abroad_type;
+
+        if ($abroad_type === 'PSEB UnRegistrated') {
+            $abroad_rate = 1;
+        } elseif ($abroad_type === 'PSEB Registrated') {
+            $abroad_rate = 0.25;
+        } elseif ($abroad_type === 'PSEB Exempted') {
+            $abroad_rate = 0;
+        } 
+
 
         $commissionRate = 0;
 
@@ -601,7 +612,8 @@ class TaxCalculatorController extends Controller
         'LossInput','LossInputRate',
         'TotalBusiness','BusinessHeld','totalExpense', 
         'FreelanceAbroadExpense', 'FreelancePakExpense',
-        'taxRecord'
+        'taxRecord',
+        'abroad_rate'
     ));
     }
 }
