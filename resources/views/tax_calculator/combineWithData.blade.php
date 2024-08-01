@@ -515,7 +515,8 @@
                                 <div class="col-sm-9">
                                     <select class="form-control type" name="type[]">
                                         
-                                        <option value="{{$abroad_rate}}"> {{$taxRecord->abroad_type}}</option>
+                                        <option value="{{$taxRecord->abroad_type}}"> {{$taxRecord->abroad_type}}</option>
+                                        {{-- {{$abroad_rate}} --}}
                                     </select>
                                 </div>
                             </div>
@@ -1205,6 +1206,23 @@ function calculateTaxDetails() {
                 else if (type == 'Business') {
                     taxAmount = BusinessInflow(income);
                 } 
+                else if (type == 'PSEB UnRegistrated') {
+                    let newincome = income*0.01
+                    taxAmount = BusinessInflow(income) + newincome;
+
+                } 
+
+                else if (type == 'PSEB Registrated') {
+                    let newincome = income*0.0023
+                    taxAmount = BusinessInflow(income) + newincome;
+
+                } 
+                
+                else if (type == 'PSEB Exempted') {
+                    taxAmount = BusinessInflow(income);
+                } 
+
+
                 else if (type == 'freelanceNon') {
                     taxAmount = BusinessInflow(income) * 2;
                 } 
