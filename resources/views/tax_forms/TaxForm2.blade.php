@@ -240,12 +240,12 @@
                         <input type="number" value="{{ $data['abroad_withheld'] ?? '' }}" class="form-control"  name="FreelanceOutHeld">
                     </td>
                     <td>
-                        <select class="form-control" id="FreelancerType" name="FreelanceOutType">
-                            {{-- <option selected value="Freelancer-Pakistan">Freelancer-Pakistan  </option> --}}
+                        <input type="text" value="{{ $data['abroad_type'] ?? '' }}" class="form-control"  name="FreelanceOutType">
+                        {{-- <select class="form-control" id="FreelancerType" name="FreelanceOutType">
                             <option value="Freelancer-Abroad PSEB Registered">Freelancer-Abroad PSEB Registered </option>
                             <option value="Freelancer-Abroad PSEB Non Registered">Freelancer-Abroad PSEB Non Registered</option>
                             <option value="Freelancer-Abroad Exempted">Freelancer-Abroad Exempted </option>
-                         </select>
+                         </select> --}}
                     </td>
 
                     <td><input type="text" class="form-control" name="FreelanceOutDetail"></td>
