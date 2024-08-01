@@ -464,7 +464,8 @@
                         <div class="form-group row">
                             <label class="col-sm-3 col-form-label">Tax Withheld</label>
                             <div class="col-sm-9">
-                                <input type="number" class="form-control withheld" name="withheld[]" value="{{ $FreelancePakHeld }}" />
+                                <input type="number" class="form-control withheld" name="withheld[]" value="{{ $taxRecord->pak_withheld }}" />
+                                {{-- {{ $FreelancePakHeld }} --}}
                             </div>
                         </div>
                     </div>
@@ -524,7 +525,8 @@
                             <div class="form-group row">
                                 <label class="col-sm-3 col-form-label">Tax Withheld</label>
                                 <div class="col-sm-9">
-                                    <input type="number" class="form-control withheld" name="withheld[]" value="{{ $FreelanceOutHeld }}" />
+                                    <input type="number" class="form-control withheld" name="withheld[]" value=" {{ $taxRecord->abroad_withheld }}" />
+                                    {{-- {{ $FreelanceOutHeld }} --}}
                                 </div>
                             </div>
                         </div>

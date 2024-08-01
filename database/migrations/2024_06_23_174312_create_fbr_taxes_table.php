@@ -38,6 +38,10 @@ return new class extends Migration
             $table->decimal('tax_withheld_other', 15, 2)->nullable();
             $table->decimal('total_income_pakistan', 15, 2)->nullable();
             $table->decimal('total_foreign_income', 15, 2)->nullable();
+
+            $table->decimal('pak_withheld', 15, 2)->nullable();
+            $table->decimal('abroad_withheld', 15, 2)->nullable();
+
             $table->decimal('agricultural_rental_income', 15, 2)->nullable();
             $table->decimal('tax_withheld_agricultural_rental', 15, 2)->nullable();
             $table->decimal('other_rental_income', 15, 2)->nullable();

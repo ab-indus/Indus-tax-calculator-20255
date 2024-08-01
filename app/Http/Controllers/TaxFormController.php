@@ -126,8 +126,8 @@ class TaxFormController extends Controller
             'share_percentage' => 'nullable|numeric',
             'TextYear' => 'nullable|string',
 
-            
-
+            'pak_withheld' => 'nullable|numeric',
+            'abroad_withheld' => 'nullable|numeric',
 
 
         ]);

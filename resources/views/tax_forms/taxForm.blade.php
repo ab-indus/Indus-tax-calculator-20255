@@ -952,20 +952,39 @@ $(document).ready(function() {
                         </div>
                     </div>
                     <div id="freelancer-fields" style="display: none;">
+
                         <div class="row">
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="total_income_pakistan">Total Income - From Pakistan</label>
                                     <input type="number" class="form-control" name="total_income_pakistan">
                                 </div>
                             </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="">Tax Withheld</label>
+                                    <input type="number" class="form-control" name="pak_withheld">
+                                </div>
+                            </div>
+
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="total_foreign_income">Total Foreign Income</label>
                                     <input type="number" class="form-control" name="total_foreign_income">
                                 </div>
                             </div>
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="">Tax Withheld</label>
+                                    <input type="number" class="form-control" name="abroad_withheld">
+                                </div>
+                            </div>
+
                         </div>
+
                     </div>
                 </div>
 
@@ -1504,7 +1523,6 @@ $(document).ready(function() {
                 expenseCount++;
                 // Update the hidden expense count input field
                 $('#expenseCount').val(expenseCount);
-
               
 
                 // Append the cloned section after the last expense section

@@ -40,7 +40,8 @@ class FbrTax extends Model
         'city',
         'district',
         'capacity',
-        'share_percentage','TextYear',
+        'share_percentage','TextYear', 
+        'pak_withheld','abroad_withheld'
     ];
 
     public function assets()

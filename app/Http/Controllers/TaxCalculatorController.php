@@ -600,7 +600,8 @@ class TaxCalculatorController extends Controller
         'ProfitInput','ProfitInputRate',
         'LossInput','LossInputRate',
         'TotalBusiness','BusinessHeld','totalExpense', 
-        'FreelanceAbroadExpense', 'FreelancePakExpense'
+        'FreelanceAbroadExpense', 'FreelancePakExpense',
+        'taxRecord'
     ));
     }
 }

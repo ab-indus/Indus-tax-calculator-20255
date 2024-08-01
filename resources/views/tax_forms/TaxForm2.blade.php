@@ -213,7 +213,7 @@
                         <input type="number" value="{{ $data['total_income_pakistan'] ?? '' }}" class="form-control"  name="FreelancePak">
                     </td>
                     <td>
-                        <input type="number" value="{{ $data['total_income_pakistan'] ?? '' }}" class="form-control"  name="FreelancePakHeld">
+                        <input type="number" value="{{ $data['pak_withheld'] ?? '' }}" class="form-control"  name="FreelancePakHeld">
                     </td>
                     <td><input type="text" value="Freelancer-Pakistan" class="form-control"  name="FreelancerPakType"></td>
 
@@ -237,7 +237,7 @@
                     </td>
 
                     <td>
-                        <input type="number" value="" class="form-control"  name="FreelanceOutHeld">
+                        <input type="number" value="{{ $data['abroad_withheld'] ?? '' }}" class="form-control"  name="FreelanceOutHeld">
                     </td>
                     <td>
                         <select class="form-control" id="FreelancerType" name="FreelanceOutType">
