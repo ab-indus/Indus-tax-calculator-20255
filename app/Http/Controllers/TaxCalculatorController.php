@@ -200,17 +200,39 @@ class TaxCalculatorController extends Controller
         $taxRecord = FbrTax::find($validatedData2['id']);
         // $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)->sum('expense');
 
-        $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
-        ->where('expenseFor', 'Business Expense')
-        ->sum('expense');
+        // $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        // ->where('expenseFor', 'Business Expense')
+        // ->sum('expense');
 
-        $FreelancePakExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
-        ->where('expenseFor', 'Freelance Pak Expense')
-        ->sum('expense');
+        // $FreelancePakExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        // ->where('expenseFor', 'Freelance Pak Expense')
+        // ->sum('expense');
 
-        $FreelanceAbroadExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
-        ->where('expenseFor', 'Freelance Abroad Expense')
-        ->sum('expense');
+        // $FreelanceAbroadExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        // ->where('expenseFor', 'Freelance Abroad Expense')
+        // ->sum('expense');
+
+        // $LifeExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        // ->where('expenseFor', 'Life Insurance')
+        // ->sum('expense');
+
+
+        // Fetch all expenses for the given tax record ID
+        $expenses = FbrExpense::where('fbr_tax_id', $taxRecord->id)->get();
+
+        // Calculate the sums for different expense types
+        $totalExpense = $expenses->where('expenseFor', 'Business Expense')->sum('expense');
+        $FreelancePakExpense = $expenses->where('expenseFor', 'Freelance Pak Expense')->sum('expense');
+        $FreelanceAbroadExpense = $expenses->where('expenseFor', 'Freelance Abroad Expense')->sum('expense');
+
+        $LifeExpense = $expenses->where('expenseFor', 'Life Insurance')->sum('expense');
+        $NonLifeExpense = $expenses->where('expenseFor', 'Non Life Insurance')->sum('expense');
+        $AdExpense = $expenses->where('expenseFor', 'Advertising')->sum('expense');
+        $OtherExpense = $expenses->where('expenseFor', 'Other')->sum('expense');
+
+
+
+
 
 
         $taxRecord->update([
@@ -613,7 +635,7 @@ class TaxCalculatorController extends Controller
         'TotalBusiness','BusinessHeld','totalExpense', 
         'FreelanceAbroadExpense', 'FreelancePakExpense',
         'taxRecord',
-        'abroad_rate'
+        'abroad_rate', 'OtherExpense', 'AdExpense', 'NonLifeExpense', 'LifeExpense',
     ));
     }
 }

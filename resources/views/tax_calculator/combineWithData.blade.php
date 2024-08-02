@@ -283,6 +283,15 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Expense</label>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control" name="" value="{{ $LifeExpense }}" />
+                            </div>
+                        </div>
+                    </div>
         
                     <div class="col-md-6">
                         <div class="form-group row">
@@ -319,6 +328,15 @@
                                         
                                         <option value="{{$CommissionNoLifeRate}}"> Commission Non Life</option>
                                     </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="form-group row">
+                                <label class="col-sm-3 col-form-label">Expense</label>
+                                <div class="col-sm-9">
+                                    <input type="number" class="form-control " name="" value="{{ $NonLifeExpense }}" />
                                 </div>
                             </div>
                         </div>
@@ -361,6 +379,15 @@
                             </div>
                         </div>
                     </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Expense</label>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control" name="" value="{{ $AdExpense }}" />
+                            </div>
+                        </div>
+                    </div>
         
                     <div class="col-md-6">
                         <div class="form-group row">
@@ -397,6 +424,15 @@
                                     
                                     <option value="{{$CommissionOtherRate}}"> Commission Other</option>
                                 </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group row">
+                            <label class="col-sm-3 col-form-label">Expense</label>
+                            <div class="col-sm-9">
+                                <input type="number" class="form-control" name="" value="{{ $OtherExpense }}" />
                             </div>
                         </div>
                     </div>

@@ -1291,6 +1291,14 @@ $(document).ready(function() {
                                             <option value="Business Expense">Business Expense</option>
                                             <option value="Freelance Pak Expense">Freelance Pak Expense</option>
                                             <option value="Freelance Abroad Expense">Freelance Abroad Expense</option>
+                                            <option value="Life Insurance">Expense On Life Insurance Commission</option>
+                                            <option value="Non Life Insurance">Expense On Non Life Insurance Commission</option>
+                                            <option value="Advertising">Expense On Advertising Commission</option>
+                                            <option value="Other">Expense On Other Commission</option>
+
+                                            
+
+
 
 
                                         </select>
