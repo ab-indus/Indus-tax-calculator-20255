@@ -23,7 +23,7 @@
                     </div>
                     <div id="agricultural-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="agriculturalNumber">Number</label>
+                            <label for="agriculturalNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="agriculturalNumber">
                         </div>
                         <div class="form-group">
@@ -44,7 +44,7 @@
                     </div>
                     <div id="commercial-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="commercialNumber">Number</label>
+                            <label for="commercialNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="commercialNumber">
                         </div>
                         <div class="form-group">
@@ -65,7 +65,7 @@
                     </div>
                     <div id="business-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="businessNumber">Number</label>
+                            <label for="businessNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="businessNumber">
                         </div>
                         <div class="form-group">
@@ -88,7 +88,7 @@
                     </div>
                     <div id="equipment-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="equipmentNumber">Number</label>
+                            <label for="equipmentNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="equipmentNumber">
                         </div>
                     </div>
@@ -101,7 +101,7 @@
                     </div>
                     <div id="animal-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="animalNumber">Number</label>
+                            <label for="animalNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="animalNumber">
                         </div>
                     </div>
@@ -114,7 +114,7 @@
                     </div>
                     <div id="investment-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="investmentNumber">Number</label>
+                            <label for="investmentNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="investmentNumber">
                         </div>
                         <div class="form-group">
@@ -141,7 +141,7 @@
                     </div>
                     <div id="debt-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="debtNumber">Number</label>
+                            <label for="debtNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="debtNumber">
                         </div>
                         <div class="form-group">
@@ -162,7 +162,7 @@
                     </div>
                     <div id="motorVehicles-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="motorVehiclesNumber">Number</label>
+                            <label for="motorVehiclesNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="motorVehiclesNumber">
                         </div>
                         <div class="form-group">
@@ -183,7 +183,7 @@
                     </div>
                     <div id="preciousPossessions-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="preciousPossessionsNumber">Number</label>
+                            <label for="preciousPossessionsNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="preciousPossessionsNumber">
                         </div>
                     </div>
@@ -196,7 +196,7 @@
                     </div>
                     <div id="householdEffect-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="householdEffectNumber">Number</label>
+                            <label for="householdEffectNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="householdEffectNumber">
                         </div>
                     </div>
@@ -209,7 +209,7 @@
                     </div>
                     <div id="personalItems-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="personalItemsNumber">Number</label>
+                            <label for="personalItemsNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="personalItemsNumber">
                         </div>
                     </div>
@@ -222,7 +222,7 @@
                     </div>
                     <div id="cashNonBusiness-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="cashNonBusinessNumber">Number</label>
+                            <label for="cashNonBusinessNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="cashNonBusinessNumber">
                         </div>
                     </div>
@@ -240,7 +240,7 @@
                     </div>
                     <div id="anyOtherAssets-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="anyOtherAssetsNumber">Number</label>
+                            <label for="anyOtherAssetsNumber">Amount</label>
                             <input type="number" class="form-control asset-income" id="anyOtherAssetsNumber">
                         </div>
                         <div class="form-group">
@@ -257,7 +257,7 @@
                     </div>
                     <div id="assetsInOthersName-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="assetsInOthersNameNumber">Number</label>
+                            <label for="assetsInOthersNameNumber">Amount</label>
                             <input type="number" class="form-control asset-income"  id="assetsInOthersNameNumber">
                         </div>
                         <div class="form-group">
@@ -290,7 +290,7 @@
                     </div>
                     <div id="assetsOutsidePakistan-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="assetsOutsidePakistanNumber">Number</label>
+                            <label for="assetsOutsidePakistanNumber">Amount</label>
                             <input type="number" class="form-control asset-held" id="assetsOutsidePakistanNumber">
                         </div>
                         <div class="form-group">
@@ -307,7 +307,7 @@
                     </div>
                     <div id="foreignCompanyCapital-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="foreignCompanyCapitalNumber">Number</label>
+                            <label for="foreignCompanyCapitalNumber">Amount</label>
                             <input type="number" class="form-control asset-held" id="foreignCompanyCapitalNumber">
                         </div>
                         <div class="form-group">
@@ -366,7 +366,7 @@
                     </div>
                     <div id="creditNonBusiness-fields" class="property-fields">
                         <div class="form-group">
-                            <label for="creditNonBusinessNumber">Number</label>
+                            <label for="creditNonBusinessNumber">Amount</label>
                             <input type="number" class="form-control liability" id="creditNonBusinessNumber">
                         </div>
                         <div class="form-group">
