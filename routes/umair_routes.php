@@ -26,6 +26,8 @@ use App\Http\Controllers\ChamberController;
 use App\Http\Controllers\FreelancerController;
 use App\Http\Controllers\LeadInfoController;
 use App\Http\Controllers\SettingsController;
+use App\Http\Controllers\WealthController;
+
 
 
 
@@ -70,6 +72,8 @@ Route::post('Tax/Form/Store', [TaxFormController::class, 'taxFormStore'])->name(
 Route::get('Tax/Form/lists', [TaxFormController::class, 'indexTax'])->name('taxForm.indexTax');
 Route::get('Tax/Form/{id}', [TaxFormController::class, 'taxDetail'])->name('taxForm.taxDetail');
 Route::delete('Tax/Form/{id}', [TaxFormController::class, 'destroy'])->name('taxForm.destroy');
+
+Route::get('Wealth/Statement', [WealthController::class, 'create'])->name('wealth.create');
 
 
 
