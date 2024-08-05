@@ -74,6 +74,8 @@ Route::get('Tax/Form/{id}', [TaxFormController::class, 'taxDetail'])->name('taxF
 Route::delete('Tax/Form/{id}', [TaxFormController::class, 'destroy'])->name('taxForm.destroy');
 
 Route::get('Wealth/Statement', [WealthController::class, 'create'])->name('wealth.create');
+Route::post('Wealth/Statement', [WealthController::class, 'store'])->name('wealth.store');
+Route::get('Wealth/Index', [WealthController::class, 'index'])->name('wealth.index');
 
 
 
