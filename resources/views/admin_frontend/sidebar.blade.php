@@ -171,6 +171,10 @@
 
               <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Tax/Form') }}"> Tax Form </a></li>
               <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Tax/Form/lists') }}"> Tax Form List </a></li>
+              
+              <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('inflow/form') }}"> Asset Means </a></li>
+
+
               <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Employee/Benefits') }}"> Employee Benefits  </a></li>
               <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Employee/Benefits/list') }}"> Employee Benefits List  </a></li>
 
