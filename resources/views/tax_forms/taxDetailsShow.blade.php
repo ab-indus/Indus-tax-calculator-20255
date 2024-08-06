@@ -454,6 +454,78 @@
 
 </div></div>
 
+
+<div class="card my-2" id="cloneILPContainer">
+    <div class="card-body">
+
+        <h4 class="card-title">Inflow Details </h4>
+         <p class="card-description"></p>
+
+         <div class="table-responsive">
+         <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th><h6 class="card-title">Inflow</h6></th>
+                    <th><h6 class="card-title">Amount</h6></th>
+                    {{-- <th><h6 class="card-title">Asset Type</h6></th>
+                    <th><h6 class="card-title">TimeLine</h6></th> --}}
+                </tr>
+            </thead>
+            <tbody>
+
+                <tr>
+                    <td>Salary</td>
+                    <td>{{ $taxForm->total_annual_salary }}</td>
+                </tr>
+
+                <tr>
+                    <td>Pension</td>
+                    <td>{{ $taxForm->annual_pension_one_source + $taxForm->pension_another_source }}</td>
+                </tr>
+
+                {{-- <tr>
+                    <td>Capital Gains</td>
+                    <td>nice</td>
+                </tr>
+
+                <tr>
+                    <td>Profit on debt </td>
+                    <td>nice</td>
+                </tr> --}}
+
+                <tr>
+                    <td>Foreign remittances From Friends and family </td>
+                    <td>{{ $taxForm->funds_received_abroad }}</td>
+                </tr>
+
+                <tr>
+                    <td>Closing Bank Balance </td>
+                    <td>{{ $taxForm->end_balance }}</td>
+                </tr>
+
+                <tr>
+                    <td>Opening Bank Balance  </td>
+                    <td>{{ $taxForm->beginning_balance }}</td>
+                </tr>
+
+                {{-- <tr>
+                    <td>Funds From Friends and & Family   </td>
+                    <td>0</td>
+                </tr>
+
+                <tr>
+                    <td>Expenses</td>
+                    <td>0</td>
+                </tr> --}}
+
+              
+            </tbody>
+        </table>
+    </div>
+
+ </div></div>
+ {{-- inflow card end --}}
+
 <div class="card my-2" id="cloneILPContainer">
     <div class="card-body">
 
@@ -485,6 +557,8 @@
 
  </div></div>
  {{-- assets card end --}}
+
+
 
 
  <div class="card my-2" id="cloneILPContainer">

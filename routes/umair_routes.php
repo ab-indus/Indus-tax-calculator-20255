@@ -27,6 +27,8 @@ use App\Http\Controllers\FreelancerController;
 use App\Http\Controllers\LeadInfoController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\WealthController;
+use App\Http\Controllers\InflowController;
+
 
 
 
@@ -77,6 +79,7 @@ Route::get('Wealth/Statement', [WealthController::class, 'create'])->name('wealt
 Route::post('Wealth/Statement', [WealthController::class, 'store'])->name('wealth.store');
 Route::get('Wealth/Index', [WealthController::class, 'index'])->name('wealth.index');
 
+Route::get('inflow/form', [InflowController::class, 'create'])->name('inflow.create');
 
 
 
