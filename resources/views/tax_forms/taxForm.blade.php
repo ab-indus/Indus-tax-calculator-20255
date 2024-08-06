@@ -780,6 +780,50 @@ $(document).ready(function() {
                     
                 </div>
 
+
+                <!-- abroad Section -->
+                <div class="row" id="abroad-section">
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <div class="d-flex align-items-center">
+                                <input type="radio" id="abroad_yes" name="abroad_yes" value="yes" onclick="toggleAbroadFields()">
+                                <label class="ml-2">Abroad Fund</label>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div id="abroad-fields" style="display: none;">
+
+                        <div class="row">
+
+                            {{-- <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="">Business Sales</label>
+                                    <input type="number" class="form-control" name="total_annual_business">
+                                </div>
+                            </div> --}}
+
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="funds_received_abroad">Fund Amount</label>
+                                    <input type="number" class="form-control" name="funds_received_abroad"
+                                        id="funds_received_abroad">
+                                </div>
+                            </div>
+
+                            {{-- <div class="col-md-6">
+                                <div class="form-group">
+                                    <label for="">Total Business Tax Withheld</label>
+                                    <input type="number" class="form-control" name="total_business_tax_withheld">
+                                </div>
+                            </div> --}}
+
+                        </div>
+                    </div>
+                    
+                </div>
+
                 <!-- Commissions Section -->
                 <div class="row" id="commissions-section">
                     <div class="col-md-6">
@@ -1462,7 +1506,7 @@ $(document).ready(function() {
                 <br>
                 <div class="col-12 grid-margin">
                     <button type="button" id="btn14" class="btn btn-info mr-2">Back </button>
-                    <button type="button" id="btn4" class="btn btn-primary mr-2">Next </button>
+                    <button type="submit" id="btn41" class="btn btn-primary mr-2">Submit </button>
                 </div>
 
             </div>
@@ -1477,14 +1521,16 @@ $(document).ready(function() {
 
                 <!-- Funds from Friends or Family Abroad Section -->
                 <div class="row" id="funds-from-abroad-section">
-                    <div class="col-md-6">
+
+                    {{-- <div class="col-md-6">
                         <div class="form-group">
                             <label for="funds_received_abroad">Did you receive any funds from friends or family
                                 abroad?</label>
                             <input type="number" class="form-control" name="funds_received_abroad"
                                 id="funds_received_abroad">
                         </div>
-                    </div>
+                    </div> --}}
+
                 </div>
 
 
@@ -1716,6 +1762,27 @@ $(document).ready(function() {
         var fields = document.getElementById('business-fields');
         var salaryFieldsTax = document.getElementById('business-fields-tax');
         var radioButton = document.getElementById('business_yes');
+        
+
+
+        if (fields.style.display === 'none' || fields.style.display === '') {
+            fields.style.display = 'block';
+            radioButton.checked = true;
+
+            salaryFieldsTax.style.display = 'block';
+
+        } else {
+            fields.style.display = 'none';
+            radioButton.checked = false;
+            salaryFieldsTax.style.display = 'none';
+
+        }
+    }
+
+    function toggleAbroadFields() {
+        var fields = document.getElementById('abroad-fields');
+        var salaryFieldsTax = document.getElementById('abroad-fields-tax');
+        var radioButton = document.getElementById('abroad_yes');
         
 
 
