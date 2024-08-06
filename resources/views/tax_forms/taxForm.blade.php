@@ -788,7 +788,7 @@ $(document).ready(function() {
                         <div class="form-group">
                             <div class="d-flex align-items-center">
                                 <input type="radio" id="abroad_yes" name="abroad_yes" value="yes" onclick="toggleAbroadFields()">
-                                <label class="ml-2">Abroad Fund</label>
+                                <label class="ml-2">Foreign Remittance from friends and family</label>
                             </div>
                         </div>
                     </div>
@@ -806,7 +806,7 @@ $(document).ready(function() {
 
                             <div class="col-md-6">
                                 <div class="form-group">
-                                    <label for="funds_received_abroad">Fund Amount</label>
+                                    <label for="funds_received_abroad">Amount</label>
                                     <input type="number" class="form-control" name="funds_received_abroad"
                                         id="funds_received_abroad">
                                 </div>
