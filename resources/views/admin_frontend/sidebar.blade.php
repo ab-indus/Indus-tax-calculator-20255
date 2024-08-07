@@ -166,8 +166,8 @@
           <div class="collapse" id="auth3266">
             <ul class="nav flex-column sub-menu">
               
-              <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Wealth/Statement') }}"> Wealth Statement </a></li>
-              <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Wealth/Index') }}"> Wealth Statement List </a></li>
+              {{-- <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Wealth/Statement') }}"> Wealth Statement </a></li>
+              <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Wealth/Index') }}"> Wealth Statement List </a></li> --}}
 
               <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Tax/Form') }}"> Tax Form </a></li>
               <li class="nav-item"> <a class="nav-link" href="{{ URL::TO('Tax/Form/lists') }}"> Tax Form List </a></li>

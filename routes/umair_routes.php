@@ -75,9 +75,10 @@ Route::get('Tax/Form/lists', [TaxFormController::class, 'indexTax'])->name('taxF
 Route::get('Tax/Form/{id}', [TaxFormController::class, 'taxDetail'])->name('taxForm.taxDetail');
 Route::delete('Tax/Form/{id}', [TaxFormController::class, 'destroy'])->name('taxForm.destroy');
 
-Route::get('Wealth/Statement', [WealthController::class, 'create'])->name('wealth.create');
-Route::post('Wealth/Statement', [WealthController::class, 'store'])->name('wealth.store');
-Route::get('Wealth/Index', [WealthController::class, 'index'])->name('wealth.index');
+// wealth statement hide
+// Route::get('Wealth/Statement', [WealthController::class, 'create'])->name('wealth.create');
+// Route::post('Wealth/Statement', [WealthController::class, 'store'])->name('wealth.store');
+// Route::get('Wealth/Index', [WealthController::class, 'index'])->name('wealth.index');
 
 Route::get('inflow/form', [InflowController::class, 'create'])->name('inflow.create');
 
