@@ -94,14 +94,37 @@
                            
 
 
-                        <div class="form-group">
+                        {{-- <div class="form-group">
                             <label for="province">Are you a First Time Tax Filer?</label>
                             <select name="firstTime" id="firstTime" class="form-control" >
                                 <option value="null" disabled selected>Select option</option>
                                 <option value="Yes">Yes</option>
                                 <option value="No">No</option>
                             </select>
+                        </div> --}}
+
+                        <div class="form-group">
+                            <label>Are you a First Time Tax Filer?</label>
+                            <div class="row">
+                                <div class="col-auto">
+                                    <div class="form-check">
+                                        <input class="form-check-input firstTime" type="radio" name="firstTime" id="firstTimeYes" value="Yes">
+                                        <label class="form-check-label" for="firstTimeYes">
+                                            Yes
+                                        </label>
+                                    </div>
+                                </div>
+                                <div class="col-auto">
+                                    <div class="form-check">
+                                        <input class="form-check-input firstTime" type="radio" name="firstTime" id="firstTimeNo" value="No" checked>
+                                        <label class="form-check-label" for="firstTimeNo">
+                                            No
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
+                        
 
 
                     </div>
@@ -1670,15 +1693,31 @@ $(document).ready(function() {
             });
 
             // hide show
-            $('#firstTime').change(function() {
-                if ($(this).val() === 'Yes') {
+            // $('#firstTime').change(function() {
+            //     if ($(this).val() === 'Yes') {
+            //         $('#addressDiv').show();
+            //         $('#passSec').hide();
+            //     } 
+            //     else if ($(this).val() === 'No') {
+            //         $('#addressDiv').hide();
+            //         $('#passSec').show();
+            //     }
+            // });
+            function toggleSections() {
+                if ($('.firstTime:checked').val() === 'Yes') {
                     $('#addressDiv').show();
                     $('#passSec').hide();
-                } 
-                else if ($(this).val() === 'No') {
+                } else {
                     $('#addressDiv').hide();
                     $('#passSec').show();
                 }
+            }
+
+            $(document).ready(function() {
+                toggleSections(); // Run on page load
+                $('.firstTime').change(function() {
+                    toggleSections(); // Run on change
+                });
             });
 
             $('#passAsk').change(function() {
