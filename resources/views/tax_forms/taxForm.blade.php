@@ -139,7 +139,7 @@
                         <div class="row">
                             <div class="col-auto">
                                 <div class="form-check">
-                                    <input class="form-check-input passAsk" type="radio" name="passAsk" id="passAskYes" value="Yes">
+                                    <input class="form-check-input passAsk" type="radio" name="passAsk" id="passAskYes" value="Yes" checked>
                                     <label class="form-check-label" for="passAskYes">
                                         Yes
                                     </label>
@@ -147,7 +147,7 @@
                             </div>
                             <div class="col-auto">
                                 <div class="form-check">
-                                    <input class="form-check-input passAsk" type="radio" name="passAsk" id="passAskNo" value="No">
+                                    <input class="form-check-input passAsk" type="radio" name="passAsk" id="passAskNo" value="No" >
                                     <label class="form-check-label" for="passAskNo">
                                         No
                                     </label>
