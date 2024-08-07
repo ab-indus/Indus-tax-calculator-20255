@@ -134,17 +134,28 @@
 
                 <div class="row" id="passSec" style="display: none">
 
-                 <div class="col-md-6">
                     <div class="form-group">
-                        <label for="province">Do you know you FBR /IRIS Password?</label>
-                        <select name="passAsk" id="passAsk" class="form-control" >
-                            <option value="null" disabled selected>Select option</option>
-                            <option value="Yes">Yes</option>
-                            <option value="No">No</option>
-         
-                        </select>
+                        <label>Do you know your FBR/IRIS Password?</label>
+                        <div class="row">
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input passAsk" type="radio" name="passAsk" id="passAskYes" value="Yes">
+                                    <label class="form-check-label" for="passAskYes">
+                                        Yes
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-auto">
+                                <div class="form-check">
+                                    <input class="form-check-input passAsk" type="radio" name="passAsk" id="passAskNo" value="No">
+                                    <label class="form-check-label" for="passAskNo">
+                                        No
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                 </div>
+
 
                  <div class="col-md-6">
                     <div id="passDiv" class="form-group" style="display: none">
@@ -1718,18 +1729,36 @@ $(document).ready(function() {
                 $('.firstTime').change(function() {
                     toggleSections(); // Run on change
                 });
+
+                togglePassSections(); // Run on page load
+                $('.passAsk').change(function() {
+                    togglePassSections(); // Run on change
+                });
+
             });
 
-            $('#passAsk').change(function() {
-                if ($(this).val() === 'Yes') {
+            // $('#passAsk').change(function() {
+            //     if ($(this).val() === 'Yes') {
+            //         $('#passDiv').show();
+            //         $('#chargeDiv').hide();
+            //     } 
+            //     else if ($(this).val() === 'No') {
+            //         $('#passDiv').hide();
+            //         $('#chargeDiv').show();
+            //     }
+            // });
+
+            function togglePassSections() {
+                if ($('.passAsk:checked').val() === 'Yes') {
                     $('#passDiv').show();
                     $('#chargeDiv').hide();
-                } 
-                else if ($(this).val() === 'No') {
+                } else {
                     $('#passDiv').hide();
                     $('#chargeDiv').show();
                 }
-            });
+            }
+
+           
 
         });
     </script>
