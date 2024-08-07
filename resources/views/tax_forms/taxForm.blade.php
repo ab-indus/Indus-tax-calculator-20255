@@ -815,7 +815,7 @@ $(document).ready(function() {
                             {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="">Total Business Tax Withheld</label>
-                                    <input type="number" class="form-control" name="total_business_tax_withheld">
+                                    <input type="number" class="form-control" name="total_business_takx_withheld">
                                 </div>
                             </div> --}}
 
@@ -1625,7 +1625,7 @@ $(document).ready(function() {
 
             $("#btn2").click(function() {
                 $("#Step2").hide();
-                $("#Step8").show();
+                $("#Step3").show();  // change to 8
             });
 
             $("#btn8").click(function() {
@@ -1657,7 +1657,7 @@ $(document).ready(function() {
 
             $("#btn13").click(function() {
                 $("#Step3").hide();
-                $("#Step8").show();
+                $("#Step2").show();  // 8 
             });
 
             $("#btn14").click(function() {
