@@ -717,7 +717,7 @@ $(document).ready(function() {
                 </div> --}}
 
                 {{-- <h4 class="card-title">Choose Your Sources of Income</h4> --}}
-                <p class="card-description">Choose Your Sources of Income </p>
+                <p class="card-description">Click all sources of income that applies to you in this Tax Year. </p>
               
                 <!-- Salary Section -->
                 <div class="row" id="salary-section">
