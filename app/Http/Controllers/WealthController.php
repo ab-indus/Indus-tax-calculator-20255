@@ -10,6 +10,8 @@ use App\Models\Asset;
 use App\Models\FbrBank;
 use App\Models\FbrLoan;
 use App\Models\FbrExpense;
+use App\Models\CashFbr;
+
 
 
 class WealthController extends Controller
@@ -31,13 +33,36 @@ class WealthController extends Controller
 
     public function showWealth($id){
         // $taxForm = FbrTax::findOrFail($id);
-        $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans')->findOrFail($id);
+        $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans','cash')->findOrFail($id);
 
            $totalExpense = FbrExpense::where('fbr_tax_id', $id)
             // ->where('expenseFor', 'Business Expense')
             ->sum('expense');
 
-        return view('wealth.statement',compact('taxForm','totalExpense'));
+        // bank sums
+        $startingBalanceSum = $taxForm->fbrBank->sum('starting_balance');
+        $endingBalanceSum = $taxForm->fbrBank->sum('ending_balance');
+        $decreaseSum = $taxForm->fbrBank->sum('decrease');
+        $increaseSum = $taxForm->fbrBank->sum('increase');
+
+        // cash sum
+        $cashAtHandNowSum = $taxForm->cash->sum('cash_hand_now');
+        $previousCashBalanceSum = $taxForm->cash->sum('previous_cash_balance');
+        $increaseInCashSum = $taxForm->cash->sum('increase_in_cash');
+        $decreaseInCashSum = $taxForm->cash->sum('decrease_in_cash');
+
+        // Calculate the sums of the specific columns
+        $sumStarting = $taxForm->assets->sum('starting');
+        $sumEnding = $taxForm->assets->sum('ending');
+        $sumIncrease = $taxForm->assets->sum('increase');
+        $sumDecrease = $taxForm->assets->sum('decrease');
+        $sumBought = $taxForm->assets->sum('bought');
+        $sumSold = $taxForm->assets->sum('sold');
+
+        return view('wealth.statement',compact('taxForm','totalExpense',
+        'startingBalanceSum','endingBalanceSum','decreaseSum','increaseSum',
+        'cashAtHandNowSum','previousCashBalanceSum','increaseInCashSum','decreaseInCashSum',
+        'sumStarting','sumEnding','sumIncrease','sumDecrease','sumBought','sumSold'));
     }
 
 

@@ -13,7 +13,15 @@ class FbrBank extends Model
         'fbr_tax_id',
         'IBN',
         'detail',
-        'Balance'
+        'Balance',
+        // new
+        'bank',
+        'address',
+        'account_no',
+        'starting_balance',
+        'ending_balance',
+        'decrease',
+        'increase',
     ];
 
     public function fbrTax()

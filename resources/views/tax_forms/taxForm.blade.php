@@ -1573,28 +1573,66 @@ $(document).ready(function() {
                 {{-- <p class="card-description"> </p> --}}
 
                 <!-- Bank Accounts Balance Section -->
-                <div class="row" id="bank-accounts-balance-section">
-                    <div class="col-md-6">
+            <div class="row" id="bank-accounts-balance-section">
+
+                  {{--   <div class="col-md-6">
                         <div class="form-group">
                             <label for="beginning_balance">Balance of all bank accounts beginning of this Tax Year (July
                                 1)</label>
                             <input type="number" class="form-control" name="beginning_balance" id="beginning_balance">
                         </div>
                     </div>
+
                     <div class="col-md-6">
                         <div class="form-group">
                             <label for="end_balance">Balance of all bank accounts end of this Tax Year (June
                                 30th)</label>
                             <input type="number" class="form-control" name="end_balance" id="end_balance">
                         </div>
+                    </div> --}}
+                
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="cash_hand_now">Bank</label>
+                        <input type="text" class="form-control" name="bank" id="">
                     </div>
                 </div>
 
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="cash_hand_now">Address</label>
+                        <input type="text" class="form-control" name="address" id="">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="cash_hand_now">Account No</label>
+                        <input type="text" class="form-control" name="account_no" id="">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="cash_hand_now">Starting Balance</label>
+                        <input type="number" class="form-control" name="starting_balance" id="">
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="form-group">
+                        <label for="cash_hand_now">Ending Balance</label>
+                        <input type="number" class="form-control" name="ending_balance" id="">
+                    </div>
+                </div>
+
+            </div> 
 
                 <br>
                 <div class="col-12 grid-margin">
                     <button type="button" id="btn14" class="btn btn-info mr-2">Back </button>
-                    <button type="submit" id="btn41" class="btn btn-primary mr-2">Submit </button>
+                    <button type="button" id="btn4" class="btn btn-primary mr-2">Next </button>
                 </div>
 
             </div>
@@ -1604,7 +1642,7 @@ $(document).ready(function() {
         {{-- step5 card --}}
         <div class="card" id="Step5" style="display: none">
             <div class="card-body">
-                <h4 class="card-title">Abroad Funds</h4>
+                <h4 class="card-title">Cash Details</h4>
                 {{-- <p class="card-description"> </p> --}}
 
                 <!-- Funds from Friends or Family Abroad Section -->
@@ -1618,6 +1656,23 @@ $(document).ready(function() {
                                 id="funds_received_abroad">
                         </div>
                     </div> --}}
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="cash_hand_now">Cash at hand now </label>
+                            <input type="number" class="form-control" name="cash_hand_now"
+                                id="cash_hand_now">
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="previous_cash_balance">Previous Cash Balance</label>
+                            <input type="number" class="form-control" name="previous_cash_balance" id="previous_cash_balance">
+                        </div>
+                    </div>
+                    
+                   
 
                 </div>
 

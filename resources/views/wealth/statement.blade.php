@@ -107,42 +107,42 @@
 
                     <tr>
                         <td>Assets  Bought This Year</td>
-                        <td></td>
+                        <td>{{$sumBought}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Assets Sold This Year</td>
-                        <td></td>
+                        <td>{{$sumSold}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Previous Assets Total</td>
-                        <td></td>
+                        <td>{{$sumStarting}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Total Assets  Now</td>
-                        <td></td>
+                        <td>{{$sumEnding}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Assets Increase</td>
-                        <td></td>
+                        <td>{{$sumIncrease}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Assets Decrease</td>
-                        <td></td>
+                        <td>{{$sumDecrease}}</td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -154,28 +154,28 @@
 
                     <tr>
                         <td>Cash at hand now if any</td>
-                        <td></td>
+                        <td>{{$cashAtHandNowSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Previous Cash Balance if any</td>
-                        <td></td>
+                        <td>{{$previousCashBalanceSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Increase in Cash  if any</td>
-                        <td></td>
+                        <td>{{$increaseInCashSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Decrease in Cash if any</td>
-                        <td></td>
+                        <td>{{$decreaseInCashSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -186,28 +186,28 @@
 
                     <tr>
                         <td>Bank Accounts Balance Now</td>
-                        <td></td>
+                        <td>{{$endingBalanceSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Previous Bank Accounts Balance</td>
-                        <td></td>
+                        <td>{{$startingBalanceSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Increase in Balance</td>
-                        <td></td>
+                        <td>{{$increaseSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Decrease in Balance</td>
-                        <td></td>
+                        <td>{{$decreaseSum}}</td>
                         <td></td>
                         <td></td>
                     </tr>
@@ -267,7 +267,7 @@
 
                 <tr>
                     <td>Business Net</td>
-                    <td class="income">// check - db</td>
+                    <td class="income">{{ $taxForm->total_annual_business}}</td>
                 </tr>
 
                 <tr>
@@ -403,7 +403,7 @@
       
         <h4 class="card-title">Cash</h4>
         <div class="table-responsive">
-            <p>need to add in tax form - so client will submit data first -</p>
+            {{-- <p>need to add in tax form - so client will submit data first -</p> --}}
           <table class="table table-bordered">
               <thead>
               <tr>
@@ -418,14 +418,15 @@
             </thead>
             <tbody>
 
+                @foreach($taxForm->cash as $cash)
                 <tr>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-                    <td></td>
-
+                    <td>{{ $cash->cash_hand_now }}</td>
+                    <td>{{ $cash->previous_cash_balance }}</td>
+                    <td>{{ $cash->difference }}</td>
+                    <td>{{ $cash->increase_in_cash }}</td>
+                    <td>{{ $cash->decrease_in_cash }}</td>
                 </tr>
+            @endforeach
                
                   </tbody>
               </table>
@@ -454,18 +455,18 @@
               <thead>
               <tr>
                 
-                {{-- <th class="card-title">Bank</th>
+                <th class="card-title">Bank</th>
                 <th class="card-title">Address</th>
                 <th class="card-title">Account No</th>
                 <th class="card-title">Starting Balance</th>
                 <th class="card-title">Ending Balance</th>
                 <th class="card-title">Decrease</th>
-                <th class="card-title">Increase</th> --}}
+                <th class="card-title">Increase</th>
 
-                <th><h6 class="card-title">TimeLine</h6></th>
+                {{-- <th><h6 class="card-title">TimeLine</h6></th>
                 <th><h6 class="card-title">IBN</h6></th>
                 <th><h6 class="card-title">Detail</h6></th>
-                <th><h6 class="card-title">Balance</h6></th>
+                <th><h6 class="card-title">Balance</h6></th> --}}
 
               </tr>
             </thead>
@@ -473,10 +474,15 @@
 
                     @foreach($taxForm->fbrBank as $bank)
                         <tr>
-                            <td>{{ $bank->timeLine }}</td>
-                            <td>{{ $bank->IBN }}</td>
-                            <td>{{ $bank->detail }}</td>
-                            <td>{{ $bank->Balance }}</td>
+                            <td>{{ $bank->bank }}</td>
+                            <td>{{ $bank->address }}</td>
+                            <td>{{ $bank->account_no }}</td>
+                            <td>{{ $bank->starting_balance }}</td>
+                            <td>{{ $bank->ending_balance }}</td>
+                            <td>{{ $bank->decrease }}</td>
+                            <td>{{ $bank->increase }}</td>
+
+
                         </tr>
                     @endforeach
 

@@ -19,6 +19,16 @@ return new class extends Migration
             $table->string('IBN')->nullable();
             $table->text('detail')->nullable();
             $table->decimal('Balance', 15, 2)->nullable();
+
+            //  new 
+            $table->string('bank')->nullable();
+            $table->string('address')->nullable();
+            $table->string('account_no')->nullable();
+            $table->integer('starting_balance')->nullable();
+            $table->integer('ending_balance')->nullable();
+            $table->integer('decrease')->nullable();
+            $table->integer('increase')->nullable();
+            
             $table->timestamps();
         });
     }

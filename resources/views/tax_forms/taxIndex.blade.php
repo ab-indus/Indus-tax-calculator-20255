@@ -32,6 +32,10 @@
                                 </th>
 
                                 <th>
+                                    <h6 class="card-title">Wealth Statement</h6>
+                                </th>
+
+                                <th>
                                     <h6 class="card-title">Actions</h6>
                                 </th>
 
@@ -46,6 +50,7 @@
                                 <td>{{ $taxForm->cnic }}</td>
                                 <td>{{ $taxForm->fbr_password }}</td>
                                 <td>{{ $taxForm->cell_number }}</td>
+                                <td><a href="{{ url('Wealth/Statement', $taxForm->id) }}">View</a></td>
                                 <td>
                                     {{-- <a href="{{ route('taxForm.edit', $taxForm->id) }}"
                                         class="btn btn-warning btn-sm">Edit</a> --}}

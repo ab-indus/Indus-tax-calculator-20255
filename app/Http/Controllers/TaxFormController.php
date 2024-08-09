@@ -14,6 +14,9 @@ use App\Mail\AlertToUs;
 use Illuminate\Support\Facades\Mail;
 use App\Models\Setting;
 use App\Models\FbrExpense;
+use App\Models\CashFbr;
+
+
 
 
 use Illuminate\Http\Request;
@@ -206,6 +209,15 @@ class TaxFormController extends Controller
 
 
         for ($i = 0; $i < count($starting); $i++) {
+
+            $starting2 = $starting[$i] ?? 0;
+            $ending2 = $ending[$i] ?? 0;
+            
+            $difference2 = $ending2 - $starting2;
+            
+            $increase2 = $difference2 > 0 ? $difference2 : 0;
+            $decrease2 = $difference2 < 0 ? abs($difference2) : 0;
+
             if (!empty($starting[$i])) {
                 Asset::create([
                     'fbr_tax_id' => $model->id,
@@ -218,14 +230,56 @@ class TaxFormController extends Controller
                     'bought' => $bought[$i] ?? null,
                     'ending' => $ending[$i] ?? null,
                     'starting' => $starting[$i] ?? null,
+                    'increase' => $increase2,
+                    'decrease' => $decrease2,
 
                 ]);
             }
         }
 
+        $bank = new FbrBank();
+
+        $bank->fbr_tax_id = $model->id; // Set the fbr_tax_id
+        $bank->bank = $request->input('bank');
+        $bank->address = $request->input('address');
+        $bank->account_no = $request->input('account_no');
+        $bank->starting_balance = $request->input('starting_balance');
+        $bank->ending_balance = $request->input('ending_balance');
+        // $bank->decrease = $request->input('decrease');
+        // $bank->increase = $request->input('increase');
+
+        // Calculate increase and decrease
+        $difference1 = $bank->ending_balance - $bank->starting_balance;
+        $bank->increase = $difference1 > 0 ? $difference1 : 0;
+        $bank->decrease = $difference1 < 0 ? abs($difference1) : 0;
+
+        $bank->save(); // Save the model
+
+        // Assuming $fbr_tax_id is passed to the function
+
+        $cashTransaction = new CashFbr();
+        $cashTransaction->fbr_tax_id = $model->id;
+        $cashTransaction->cash_hand_now = $request->input('cash_hand_now');
+        $cashTransaction->previous_cash_balance = $request->input('previous_cash_balance');
+        // $cashTransaction->difference = $request->input('difference');
+        // $cashTransaction->increase_in_cash = $request->input('increase_in_cash');
+        // $cashTransaction->decrease_in_cash = $request->input('decrease_in_cash');
+
+        // Calculate difference, increase in cash, and decrease in cash
+        $difference = $cashTransaction->cash_hand_now - $cashTransaction->previous_cash_balance;
+        $cashTransaction->difference = $difference;
+
+        $cashTransaction->increase_in_cash = $difference > 0 ? $difference : 0;
+        $cashTransaction->decrease_in_cash = $difference < 0 ? abs($difference) : 0;
+
+        $cashTransaction->save();
+
+    
+        
+
         $data = FbrTax::find($model->id);
         $data2 = $request->all();
-        return view('tax_forms.TaxForm2', compact('data','data2','totalExpense')); // Replace with your desired route
+        return view('tax_forms.TaxForm2', compact('data','data2','totalExpense',)); // Replace with your desired route
     }
 
     

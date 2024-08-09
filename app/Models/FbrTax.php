@@ -62,4 +62,9 @@ class FbrTax extends Model
     {
         return $this->hasMany(FbrExpense::class);
     }
+
+    public function cash()
+    {
+        return $this->hasMany(CashFbr::class);
+    }
 }
