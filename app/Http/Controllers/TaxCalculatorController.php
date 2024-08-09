@@ -6,6 +6,7 @@ use App\Models\Asset;
 use App\Models\FbrBank;
 use App\Models\FbrLoan;
 use App\Models\FbrExpense;
+use App\Models\CashFbr;
 
 
 
@@ -200,9 +201,35 @@ class TaxCalculatorController extends Controller
         $taxRecord = FbrTax::find($validatedData2['id']);
         // $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)->sum('expense');
 
-        // $totalExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
+        $totalExpense1 = FbrExpense::where('fbr_tax_id', $taxRecord->id)
         // ->where('expenseFor', 'Business Expense')
-        // ->sum('expense');
+        ->sum('expense');
+
+        $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans','cash')->findOrFail($taxRecord->id);
+
+        // bank 
+        $decreaseSum = $taxForm->fbrBank->sum('decrease');
+        $increaseSum = $taxForm->fbrBank->sum('increase');
+        $bankStatus =0;
+        // Bank status
+        if ($increaseSum > $decreaseSum) {
+            $bankStatus = $increaseSum - $decreaseSum;
+        } else {
+            $bankStatus = $decreaseSum - $increaseSum;
+        }
+
+
+        // assets
+        $sumIncrease = $taxForm->assets->sum('increase');
+        $sumDecrease = $taxForm->assets->sum('decrease');
+        $assetStatus =0;
+        // Asset status
+        if ($sumIncrease > $sumDecrease) {
+            $assetStatus = $sumIncrease - $sumDecrease;
+        } else {
+            $assetStatus = $sumDecrease - $sumIncrease;
+        }
+
 
         // $FreelancePakExpense = FbrExpense::where('fbr_tax_id', $taxRecord->id)
         // ->where('expenseFor', 'Freelance Pak Expense')
@@ -636,6 +663,7 @@ class TaxCalculatorController extends Controller
         'FreelanceAbroadExpense', 'FreelancePakExpense',
         'taxRecord',
         'abroad_rate', 'OtherExpense', 'AdExpense', 'NonLifeExpense', 'LifeExpense',
+        'totalExpense1','bankStatus','assetStatus'
     ));
     }
 }

@@ -1095,6 +1095,10 @@
 
         <div class="col-12 mt-3">
             <h5>Total Income: <span id="totalIncome"></span></h5>
+            <h5>Total Expense: <span id="Expense">{{$totalExpense1}}</span></h5>
+            <h5>Friends and family : <span id="Friends"></span></h5>
+            <h5>Increase/ Decrease Bank: <span id="IncreaseBank">{{$bankStatus}}</span></h5>
+            <h5>Increase/Decrease Assets: <span id="IncreaseAssets">{{$assetStatus}}</span></h5>
             <h5>Total Tax: <span id="totalTax"></span></h5>
             <h5>Tax Status: <span id="TaxStatus"></span></h5>
         </div>
