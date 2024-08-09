@@ -299,7 +299,7 @@
 
                 <tr>
                     <td>Profit on Debt </td>
-                    <td class="income"> //from where ?</td>
+                    <td class="income"> {{ $taxForm->total_amount_profit_bank}}</td>
                 </tr>
 
                 <tr>
