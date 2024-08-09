@@ -1460,33 +1460,87 @@ $(document).ready(function() {
                     </div>
                     <div id="assets-bought-fields" style="display: none;">
                         <div id="assets-beginning-section" style="display: none;">
-                            <div class="col-md-6">
+
+                            {{-- <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="beginning_value">Value of assets beginning of this Tax Year</label>
                                     <input type="number" class="form-control" name="beginning_value">
                                 </div>
-                            </div>
+                            </div> --}}
+
                         </div>
                         <div id="asset-fields-container">
                             <div class="row asset-fields">
+
+                            
+
                                 <div class="col-md-6">
                                     <div class="form-group">
-                                        <label for="asset_type">Describe Type of Asset</label>
-                                        <input type="text" class="form-control" name="asset_type[]">
+                                        <label for="asset_type">Asset</label>
+                                        <select class="form-control" name="asset_type[]">
+                                            <option value="Real Estate">Real Estate</option>
+                                            <option value="Motor Cycle/Cars">Motor Cycle/Cars</option>
+                                            <option value="Gold">Gold</option>
+                                            <option value="Precious Processions">Precious Processions</option>
+                                            <option value="Non Business Investments">Non Business Investments</option>
+                                            <option value="Non Business Equipment">Non Business Equipment</option>
+                                            <option value="Non Business Animals">Non Business Animals</option>
+                                            <option value="Household Effects">Household Effects</option>
+                                            <option value="Personal Items">Personal Items</option>
+                                            <option value="Other Assets">Other Assets</option>
+                                            <option value="Assets in Others Name">Assets in Others Name</option>
+                                        </select>
                                     </div>
                                 </div>
+                                
+
                                 <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="asset_value">starting Amount</label>
+                                        <input type="number" class="form-control" name="starting[]">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="asset_value">ending Amount</label>
+                                        <input type="number" class="form-control" name="ending[]">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="asset_value">bought Amount</label>
+                                        <input type="number" class="form-control" name="bought[]">
+                                    </div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <div class="form-group">
+                                        <label for="asset_value">sold Amount</label>
+                                        <input type="number" class="form-control" name="sold[]">
+                                    </div>
+                                </div>
+
+                                <input hidden type="number" class="form-control" name="asset_value[]">
+                                <input hidden type="date" class="form-control" name="purchase_date[]">
+
+
+
+                                {{-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="purchase_date">Date of purchase</label>
                                         <input type="date" class="form-control" name="purchase_date[]">
                                     </div>
-                                </div>
-                                <div class="col-md-6">
+                                </div> --}}
+
+                                {{-- <div class="col-md-6">
                                     <div class="form-group">
                                         <label for="asset_value">Asset Value Amount</label>
                                         <input type="number" class="form-control" name="asset_value[]">
                                     </div>
-                                </div>
+                                </div> --}}
+
                             </div>
                         </div>
                         <div class="col-md-3">

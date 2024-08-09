@@ -14,7 +14,10 @@ class Asset extends Model
         'purchase_date',
         'asset_type',
         'timeLine',
+
+        'starting', 'ending', 'increase', 'decrease', 'bought', 'sold',
     ];
+    
 
     public function fbrTax()
     {

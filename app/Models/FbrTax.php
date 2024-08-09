@@ -41,7 +41,8 @@ class FbrTax extends Model
         'district',
         'capacity',
         'share_percentage','TextYear', 
-        'pak_withheld','abroad_withheld', 'abroad_type'
+        'pak_withheld','abroad_withheld', 'abroad_type',
+        // 'total_expense','total_taxheld',
     ];
 
     public function assets()

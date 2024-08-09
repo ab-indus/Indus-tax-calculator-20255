@@ -15,10 +15,23 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('fbr_tax_id');
             $table->foreign('fbr_tax_id')->references('id')->on('fbr_taxes')->onDelete('cascade');
+            
             $table->integer('asset_value')->nullable();
             $table->date('purchase_date')->nullable();
-            $table->string('asset_type')->nullable();
             $table->string('timeLine')->nullable();
+
+            $table->string('asset_type')->nullable();
+            $table->integer('starting')->nullable();
+            $table->integer('ending')->nullable();
+            $table->integer('increase')->nullable();
+            $table->integer('decrease')->nullable();
+            $table->integer('bought')->nullable();
+            $table->integer('sold')->nullable();
+
+
+
+
+
             $table->timestamps();
         });
     }

@@ -5,6 +5,12 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\WealthStatement;
 
+use App\Models\FbrTax;
+use App\Models\Asset;
+use App\Models\FbrBank;
+use App\Models\FbrLoan;
+use App\Models\FbrExpense;
+
 
 class WealthController extends Controller
 {
@@ -22,6 +28,19 @@ class WealthController extends Controller
     {
         return view('wealth.create');
     }
+
+    public function showWealth($id){
+        // $taxForm = FbrTax::findOrFail($id);
+        $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans')->findOrFail($id);
+
+           $totalExpense = FbrExpense::where('fbr_tax_id', $id)
+            // ->where('expenseFor', 'Business Expense')
+            ->sum('expense');
+
+        return view('wealth.statement',compact('taxForm','totalExpense'));
+    }
+
+
 
     public function store(Request $request)
     {

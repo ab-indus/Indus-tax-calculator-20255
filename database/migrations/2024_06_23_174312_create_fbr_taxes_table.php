@@ -117,6 +117,11 @@ return new class extends Migration
             $table->string('capacity')->nullable();
             $table->decimal('share_percentage', 5, 2)->nullable();
 
+            // $table->integer('total_expense')->nullable();
+            // $table->integer('total_taxheld')->nullable();
+
+
+
             
             $table->string('TextYear')->nullable();
 

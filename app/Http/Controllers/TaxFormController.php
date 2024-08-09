@@ -193,18 +193,32 @@ class TaxFormController extends Controller
         
 
         // Store the assets data
-        $assetTypes = $request->input('asset_type', []);
         $purchaseDates = $request->input('purchase_date', []);
         $assetValues = $request->input('asset_value', []);
 
-        for ($i = 0; $i < count($assetValues); $i++) {
-            if (!empty($assetValues[$i])) {
+
+        $assetTypes = $request->input('asset_type', []);
+
+        $starting = $request->input('starting', []);
+        $ending = $request->input('ending', []);
+        $bought = $request->input('bought', []);
+        $sold = $request->input('sold', []);
+
+
+        for ($i = 0; $i < count($starting); $i++) {
+            if (!empty($starting[$i])) {
                 Asset::create([
                     'fbr_tax_id' => $model->id,
                     'asset_value' => $assetValues[$i],
                     'purchase_date' => $purchaseDates[$i] ?? null,
-                    'asset_type' => $assetTypes[$i] ?? null,
                     'timeLine' => 'Bought this Tax Year',
+
+                    'asset_type' => $assetTypes[$i] ?? null,
+                    'sold' => $sold[$i] ?? null,
+                    'bought' => $bought[$i] ?? null,
+                    'ending' => $ending[$i] ?? null,
+                    'starting' => $starting[$i] ?? null,
+
                 ]);
             }
         }

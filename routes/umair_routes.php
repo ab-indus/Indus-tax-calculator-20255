@@ -82,6 +82,8 @@ Route::delete('Tax/Form/{id}', [TaxFormController::class, 'destroy'])->name('tax
 
 Route::get('inflow/form', [InflowController::class, 'create'])->name('inflow.create');
 
+Route::get('Wealth/Statement/{id}', [WealthController::class, 'showWealth'])->name('wealth.showWealth');
+
 
 
 
