@@ -1094,18 +1094,34 @@
         
 
         <div class="col-12 mt-3">
-            <h5>Total Income: <span id="totalIncome"></span></h5>
-            <h5>Total Expense: <span id="Expense">{{$totalExpense1}}</span></h5>
-            <h5>Friends and family : <span id="Friends"></span></h5>
+            <h5>Total Income: <span class="inflow-amount" id="totalIncome"></span></h5>
+            <h5>Total Expense: <span class="outflow-amount" id="Expense">{{$totalExpense1}}</span></h5>
+            <h5>Friends and family : <span id="funds-amount">0</span></h5>
             <h5>Increase/ Decrease Bank: <span id="IncreaseBank">{{$bankStatus}}</span></h5>
             <h5>Increase/Decrease Assets: <span id="IncreaseAssets">{{$assetStatus}}</span></h5>
             <h5>Total Tax: <span id="totalTax"></span></h5>
             <h5>Tax Status: <span id="TaxStatus"></span></h5>
         </div>
+
+        <div>
+            <p hidden class="outflow-amount">{{$increaseInCashSum}}</p>
+            <p hidden class="outflow-amount">{{$sumIncrease}}</p>
+            <p hidden class="outflow-amount">{{$increaseSum}}</p>
+            <p hidden class="outflow-amount" id="taxheld-new"></p>
+
+
+            <p hidden class="inflow-amount">{{$decreaseInCashSum}}</p>
+            <p hidden class="inflow-amount">{{$decreaseSum}}</p>
+            <p hidden class="inflow-amount">{{$sumDecrease}}</p>
+
+        </div>
+
     </div>
 </div>
 
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+
 
 
 <script>
@@ -1292,6 +1308,8 @@ function calculateTaxDetails() {
 
         $('#totalIncome').text(totalIncome.toFixed(2));
         $('#totalTax').text(totalTax.toFixed(2));
+        $('#taxheld-new').text(totalWithheld.toFixed(2));
+
 
         var taxDifference = totalWithheld - totalTax;
         var taxStatus = '';
@@ -1348,6 +1366,64 @@ function calculateTaxDetails() {
             // }
         }).trigger('change'); // Trigger change to set initial state
     });
+</script>
+
+
+<script>
+    $(document).ready(function() {
+        function updateTotals() {
+            // Sum the inflow amounts
+            var totalIn = 0;
+            $('.inflow-amount').each(function() {
+                var value = parseFloat($(this).text()) || 0;
+                totalIn += value;
+            });
+            $('#total-in').text(totalIn.toFixed(2));
+
+            // Sum the outflow amounts
+            var totalOut = 0;
+            $('.outflow-amount').each(function() {
+                var value = parseFloat($(this).text()) || 0;
+                totalOut += value;
+            });
+            $('#total-out').text(totalOut.toFixed(2));
+
+            // If totalIn and totalOut are not equal, balance them
+            if (totalIn !== totalOut) {
+                var difference = Math.abs(totalIn - totalOut);
+                
+                if (totalIn > totalOut) {
+                    // Add the difference to expenses to balance inflow and outflow
+                    $('#expense-amount').text(difference.toFixed(2));
+                    $('#Expense').text(difference.toFixed(2));
+                } else {
+                    // Add the difference to funds to balance inflow and outflow
+                    $('#funds-amount').text(difference.toFixed(2));
+                    $('#funds-amount2').text(difference.toFixed(2));
+                }
+                
+                // Recalculate totals after adjustment
+                totalIn = 0;
+                $('.inflow-amount').each(function() {
+                    var value = parseFloat($(this).text()) || 0;
+                    totalIn += value;
+                });
+                $('#total-in').text(totalIn.toFixed(2));
+
+                totalOut = 0;
+                $('.outflow-amount').each(function() {
+                    var value = parseFloat($(this).text()) || 0;
+                    totalOut += value;
+                });
+                $('#total-out').text(totalOut.toFixed(2));
+            }
+        }
+
+        // Initial calculation
+        updateTotals();
+    });
+
+
 </script>
 
 @endsection

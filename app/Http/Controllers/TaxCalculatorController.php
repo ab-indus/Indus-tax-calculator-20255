@@ -207,9 +207,13 @@ class TaxCalculatorController extends Controller
 
         $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans','cash')->findOrFail($taxRecord->id);
 
+        $increaseInCashSum = $taxForm->cash->sum('increase_in_cash');
+        $decreaseInCashSum = $taxForm->cash->sum('decrease_in_cash');
+
         // bank 
         $decreaseSum = $taxForm->fbrBank->sum('decrease');
         $increaseSum = $taxForm->fbrBank->sum('increase');
+        
         $bankStatus =0;
         // Bank status
         if ($increaseSum > $decreaseSum) {
@@ -663,7 +667,9 @@ class TaxCalculatorController extends Controller
         'FreelanceAbroadExpense', 'FreelancePakExpense',
         'taxRecord',
         'abroad_rate', 'OtherExpense', 'AdExpense', 'NonLifeExpense', 'LifeExpense',
-        'totalExpense1','bankStatus','assetStatus'
+        'totalExpense1','bankStatus','assetStatus',
+        'increaseInCashSum','decreaseInCashSum','sumDecrease','sumIncrease',
+        'decreaseSum','increaseSum',
     ));
     }
 }
