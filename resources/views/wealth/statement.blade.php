@@ -67,21 +67,21 @@
                     <tr>
                         <td>Total Inflow</td>
                         <td id="total-income2"></td>
-                        <td></td>
+                        <td class="inflow-amount" id="total-income3"></td>
                         <td></td>
                     </tr>
 
                     <tr>
                         <td>Expenses</td>
-                        <td>{{$totalExpense}}</td>
+                        <td id="expense-amount">{{$totalExpense}}</td>
                         <td></td>
-                        <td></td>
+                        <td id="expense-amount2" class="outflow-amount">{{$totalExpense}}</td>
                     </tr>
 
                     <tr>
                         <td>Funds from Family/Friends</td>
-                        <td>0 ??</td>
-                        <td></td>
+                        <td id="funds-amount">0 </td>
+                        <td id="funds-amount2" class="inflow-amount"></td>
                         <td></td>
                     </tr>
 
@@ -94,9 +94,9 @@
 
                     <tr>
                         <td>Tax with held</td>
-                        <td>{{ number_format($totalTaxHeld, 2) }}</td>
+                        <td>{{ $totalTaxHeld }}</td>
                         <td></td>
-                        <td></td>
+                        <td class="outflow-amount">{{ $totalTaxHeld }}</td>
                     </tr>
 
                   
@@ -137,13 +137,13 @@
                         <td>Assets Increase</td>
                         <td>{{$sumIncrease}}</td>
                         <td></td>
-                        <td></td>
+                        <td class="outflow-amount">{{$sumIncrease}}</td>
                     </tr>
 
                     <tr>
                         <td>Assets Decrease</td>
                         <td>{{$sumDecrease}}</td>
-                        <td></td>
+                        <td class="inflow-amount">{{$sumDecrease}}</td>
                         <td></td>
                     </tr>
 
@@ -170,13 +170,13 @@
                         <td>Increase in Cash  if any</td>
                         <td>{{$increaseInCashSum}}</td>
                         <td></td>
-                        <td></td>
+                        <td class="outflow-amount">{{$increaseInCashSum}}</td>
                     </tr>
 
                     <tr>
                         <td>Decrease in Cash if any</td>
                         <td>{{$decreaseInCashSum}}</td>
-                        <td></td>
+                        <td class="inflow-amount">{{$decreaseInCashSum}}</td>
                         <td></td>
                     </tr>
 
@@ -202,14 +202,25 @@
                         <td>Increase in Balance</td>
                         <td>{{$increaseSum}}</td>
                         <td></td>
-                        <td></td>
+                        <td class="outflow-amount">{{$increaseSum}}</td>
                     </tr>
 
                     <tr>
                         <td>Decrease in Balance</td>
                         <td>{{$decreaseSum}}</td>
+                        <td class="inflow-amount">{{$decreaseSum}}</td>
                         <td></td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="4"></td>
+                    </tr>
+
+                    <tr>
+                        <td class="card-title">Total</td>
                         <td></td>
+                        <td class="card-title" id="total-in"></td>
+                        <td class="card-title" id="total-out"></td>
                     </tr>
                           
                         </tbody>
@@ -524,8 +535,67 @@
         });
 
         $('#total-income').text(totalIncome.toFixed(2)); 
-        $('#total-income2').text(totalIncome.toFixed(2)); // Display the sum with two decimal places
+        $('#total-income2').text(totalIncome.toFixed(2));
+        $('#total-income3').text(totalIncome.toFixed(2)); // Display the sum with two decimal places
+         // Display the sum with two decimal places
     });
+
+</script>
+
+<script>
+    $(document).ready(function() {
+        function updateTotals() {
+            // Sum the inflow amounts
+            var totalIn = 0;
+            $('.inflow-amount').each(function() {
+                var value = parseFloat($(this).text()) || 0;
+                totalIn += value;
+            });
+            $('#total-in').text(totalIn.toFixed(2));
+
+            // Sum the outflow amounts
+            var totalOut = 0;
+            $('.outflow-amount').each(function() {
+                var value = parseFloat($(this).text()) || 0;
+                totalOut += value;
+            });
+            $('#total-out').text(totalOut.toFixed(2));
+
+            // If totalIn and totalOut are not equal, balance them
+            if (totalIn !== totalOut) {
+                var difference = Math.abs(totalIn - totalOut);
+                
+                if (totalIn > totalOut) {
+                    // Add the difference to expenses to balance inflow and outflow
+                    $('#expense-amount').text(difference.toFixed(2));
+                    $('#expense-amount2').text(difference.toFixed(2));
+                } else {
+                    // Add the difference to funds to balance inflow and outflow
+                    $('#funds-amount').text(difference.toFixed(2));
+                    $('#funds-amount2').text(difference.toFixed(2));
+                }
+                
+                // Recalculate totals after adjustment
+                totalIn = 0;
+                $('.inflow-amount').each(function() {
+                    var value = parseFloat($(this).text()) || 0;
+                    totalIn += value;
+                });
+                $('#total-in').text(totalIn.toFixed(2));
+
+                totalOut = 0;
+                $('.outflow-amount').each(function() {
+                    var value = parseFloat($(this).text()) || 0;
+                    totalOut += value;
+                });
+                $('#total-out').text(totalOut.toFixed(2));
+            }
+        }
+
+        // Initial calculation
+        updateTotals();
+    });
+
 
 </script>
 
