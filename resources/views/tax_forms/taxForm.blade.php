@@ -822,7 +822,7 @@ $(document).ready(function() {
                         <div class="form-group">
                             <div class="d-flex align-items-center">
                                 <input type="radio" id="abroad_yes" name="abroad_yes" value="yes" onclick="toggleAbroadFields()">
-                                <label class="ml-2">Foreign Remittance from friends and family</label>
+                                <label class="ml-2 mt-2">Foreign Remittance from friends and family</label>
                             </div>
                         </div>
                     </div>
@@ -1293,7 +1293,7 @@ $(document).ready(function() {
                     <div class="col-md-6">
                         <div class="form-group d-flex align-items-center">
                             <input type="radio" id="profit_bonds_button" name="profit_bonds_button" value="yes" onclick="toggleProfitBondsFields()">
-                            <label class="custom-margin">Profit from Bonds/Funds/Certificates</label>
+                            <label class="custom-margin mt-2">Profit from Bonds/Funds/Certificates</label>
                         </div>
                     </div>
                     
