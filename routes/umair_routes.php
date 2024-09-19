@@ -84,7 +84,9 @@ Route::get('inflow/form', [InflowController::class, 'create'])->name('inflow.cre
 
 Route::get('Wealth/Statement/{id}', [WealthController::class, 'showWealth'])->name('wealth.showWealth');
 
-
+Route::get('assets/test', function () {
+    return view('test'); // This will return the points.blade.php view
+});
 
 
 Route::get('Obamacare/first', [ObamacareController::class, 'obama1'])->name('obama1.create');

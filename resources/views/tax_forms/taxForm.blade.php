@@ -1470,6 +1470,7 @@ $(document).ready(function() {
 
                         </div>
                         <div id="asset-fields-container">
+
                             <div class="row asset-fields">
 
                             
@@ -1542,12 +1543,14 @@ $(document).ready(function() {
                                 </div> --}}
 
                             </div>
+                            
                         </div>
                         <div class="col-md-3">
                             <button type="button" class="btn btn-primary mt-4" onclick="addMoreAssetFields()">Add
                                 More</button>
                         </div>
                     </div>
+
                 </div>
 
 
