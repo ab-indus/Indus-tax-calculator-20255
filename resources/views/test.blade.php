@@ -730,16 +730,11 @@ $(document).ready(function() {
                             <input type="text" class="form-control" name="location[]" />
                         </div>
                     </div>
+                   
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="sale_price">Sale Price</label>
-                            <input type="number" class="form-control" name="sale_price[]" />
-                        </div>
-                    </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="tax_paid_on_sale">Tax Paid on Sale</label>
-                            <input type="number" class="form-control" name="tax_paid_on_sale[]" />
+                            <label for="tax_paid_on_sale">Tax Paid on Purchase </label>
+                            <input type="number" class="form-control" name="tax_paid_on_purchase[]" />
                         </div>
                     </div>
                 </div>
@@ -803,12 +798,9 @@ $(document).ready(function() {
         case 'Non Business Investments':
         case 'Non Business Equipment':
         case 'Non Business Animals':
-        case 'Household Effects':
-        case 'Personal Items':
-        case 'Other Assets':
         case 'Assets in Others Name':
         case 'Assets Outside Pakistan':
-            dynamicFieldsContainer.append(`
+        dynamicFieldsContainer.append(`
                 <div class="row">
                     <div class="col-md-6">
                         <div class="form-group">
@@ -822,18 +814,27 @@ $(document).ready(function() {
                             <input type="number" class="form-control" name="purchase_amount[]" />
                         </div>
                     </div>
+                   
+                </div>
+            `);
+            break;
+
+
+        case 'Household Effects':
+        case 'Personal Items':
+        case 'Other Assets':
+            dynamicFieldsContainer.append(`
+                <div class="row">
+                   
                     <div class="col-md-6">
                         <div class="form-group">
-                            <label for="sale_amount">Sale Amount</label>
-                            <input type="number" class="form-control" name="sale_amount[]" />
+                            <label for="purchase_amount">Purchase Amount</label>
+                            <input type="number" class="form-control" name="purchase_amount[]" />
                         </div>
                     </div>
-                    <div class="col-md-6">
-                        <div class="form-group">
-                            <label for="tax_paid">Tax Paid</label>
-                            <input type="number" class="form-control" name="tax_paid[]" />
-                        </div>
-                    </div>
+                  
+                  
+
                 </div>
             `);
             break;
