@@ -88,6 +88,10 @@ Route::get('assets/test', function () {
     return view('test'); // This will return the points.blade.php view
 });
 
+Route::get('assets/test2', function () {
+    return view('test2'); // This will return the points.blade.php view
+});
+
 
 Route::get('Obamacare/first', [ObamacareController::class, 'obama1'])->name('obama1.create');
 Route::get('Obamacare/income', [ObamacareController::class, 'obamaIncome'])->name('obamaIncome.create');

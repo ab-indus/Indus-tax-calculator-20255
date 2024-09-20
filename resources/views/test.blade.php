@@ -737,6 +737,7 @@ $(document).ready(function() {
                             <input type="number" class="form-control" name="tax_paid_on_purchase[]" />
                         </div>
                     </div>
+                    
                 </div>
             `);
             break;
