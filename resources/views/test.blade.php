@@ -16,6 +16,7 @@
                 <br>
                 <!-- Assets Bought this Tax Year Section -->
                 <div class="row" id="assets-bought-section">
+                    
                     <div class="col-md-6">
                         <div class="form-group">
                             <label>Assets Bought this Tax Year</label>
@@ -32,13 +33,14 @@
 
                         {{-- add buttons --}}
                         <div class="row">
+
                             <div class="col-md-3">
-                                <button id="add-asset-bought" type="button" class="btn btn-primary mt-4">Add Assets Bought this Year</button>
+                                {{-- <button id="add-asset-bought" type="button" class="btn btn-primary mt-4">Add Assets Bought this Year</button> --}}
                             </div>
                 
-                            <div class="col-md-3">
+                            {{-- <div class="col-md-3">
                                 <button id="add-asset-sold" type="button" class="btn btn-primary mt-4">Add Assets Sold this Year</button>
-                            </div>
+                            </div> --}}
 
                         </div>
                         <br>
@@ -125,9 +127,9 @@
                   
 
                         <div id="bought-add-div" class="col-md-3">
-                            <button id="bought-add-btn" type="button" class="btn btn-info mt-4">Add More Assets Bought this Year</button>
+                            <button id="bought-add-btn" type="button" class="btn btn-primary mt-4">Add More Assets </button>
 
-                            <button id="sold-add-btn" type="button" class="btn btn-info mt-4">Add More Assets Sold this Year</button>
+                            {{-- <button id="sold-add-btn" type="button" class="btn btn-info mt-4">Add More Assets Sold this Year</button> --}}
 
                         </div>
 
@@ -193,6 +195,9 @@
             $('input[name="assets_bought"]').on('change', function () {
                 if ($(this).val() === 'yes') {
                     $('#asset-type-box').slideDown();
+                    $('#assets-bought-fields-wrapper').append($('#assets-bought-fields-template').html());
+
+                    // edit
                 } else if ($(this).val() === 'no') {
                     $('#asset-type-box').slideUp();
                 }
@@ -689,6 +694,7 @@ $(document).ready(function() {
         $('#assets-bought-fields-wrapper').append($('#assets-bought-fields-template').html());
     });
 
+
     // Handle cloning on button click
     $('#bought-add-btn').on('click', function () {
         // Clone the template and append it to the wrapper
@@ -703,72 +709,137 @@ $(document).ready(function() {
         
         // Generate fields based on the selected asset type
         switch (assetType) {
-            case 'Real Estate':
-                dynamicFieldsContainer.append(`
-                    <div class="form-group">
-                        <label for="purchase_amount">Purchase Amount</label>
-                        <input type="number" class="form-control" name="purchase_amount[]" />
+        case 'Real Estate':
+            dynamicFieldsContainer.append(`
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="purchase_amount">Purchase Amount</label>
+                            <input type="number" class="form-control" name="purchase_amount[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="area">Area</label>
-                        <input type="text" class="form-control" name="area[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="area">Area</label>
+                            <input type="text" class="form-control" name="area[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="location">Detailed Address/Location</label>
-                        <input type="text" class="form-control" name="location[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="location">Detailed Address/Location</label>
+                            <input type="text" class="form-control" name="location[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="sale_price">Sale Price</label>
-                        <input type="number" class="form-control" name="sale_price[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="sale_price">Sale Price</label>
+                            <input type="number" class="form-control" name="sale_price[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="tax_paid_on_sale">Tax Paid on Sale</label>
-                        <input type="number" class="form-control" name="tax_paid_on_sale[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="tax_paid_on_sale">Tax Paid on Sale</label>
+                            <input type="number" class="form-control" name="tax_paid_on_sale[]" />
+                        </div>
                     </div>
-                `);
-                break;
-            case 'Motor Cycle/Cars':
-                dynamicFieldsContainer.append(`
-                    <div class="form-group">
-                        <label for="purchase_amount">Purchase Amount</label>
-                        <input type="number" class="form-control" name="purchase_amount[]" />
+                </div>
+            `);
+            break;
+        case 'Motor Cycle/Cars':
+            dynamicFieldsContainer.append(`
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="purchase_amount">Purchase Amount</label>
+                            <input type="number" class="form-control" name="purchase_amount[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="registration_number">Registration Number</label>
-                        <input type="text" class="form-control" name="registration_number[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="registration_number">Registration Number</label>
+                            <input type="text" class="form-control" name="registration_number[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="make">Make</label>
-                        <input type="text" class="form-control" name="make[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="make">Make</label>
+                            <input type="text" class="form-control" name="make[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="model">Model</label>
-                        <input type="text" class="form-control" name="model[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="model">Model</label>
+                            <input type="text" class="form-control" name="model[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="sale_price">Sale Price</label>
-                        <input type="number" class="form-control" name="sale_price[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="tax_paid_on_purchase">Tax Paid on Purchase</label>
+                            <input type="number" class="form-control" name="tax_paid_on_purchase[]" />
+                        </div>
                     </div>
-                `);
-                break;
-            case 'Gold':
-                dynamicFieldsContainer.append(`
-                    <div class="form-group">
-                        <label for="purchase_amount">Purchase Amount</label>
-                        <input type="number" class="form-control" name="purchase_amount[]" />
+                </div>
+            `);
+            break;
+        case 'Gold':
+            dynamicFieldsContainer.append(`
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="purchase_amount">Purchase Amount</label>
+                            <input type="number" class="form-control" name="purchase_amount[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="quantity">Quantity</label>
-                        <input type="text" class="form-control" name="quantity[]" />
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="quantity">Quantity</label>
+                            <input type="text" class="form-control" name="quantity[]" />
+                        </div>
                     </div>
-                    <div class="form-group">
-                        <label for="sale_price">Sale Price</label>
-                        <input type="text" class="form-control" name="sale_price[]" />
+                </div>
+            `);
+            break;
+        case 'Precious Processions':
+        case 'Non Business Investments':
+        case 'Non Business Equipment':
+        case 'Non Business Animals':
+        case 'Household Effects':
+        case 'Personal Items':
+        case 'Other Assets':
+        case 'Assets in Others Name':
+        case 'Assets Outside Pakistan':
+            dynamicFieldsContainer.append(`
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="details">Details</label>
+                            <input type="text" class="form-control" name="details[]" />
+                        </div>
                     </div>
-                `);
-                break;
-            // Add cases for other asset types as needed...
-        }
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="purchase_amount">Purchase Amount</label>
+                            <input type="number" class="form-control" name="purchase_amount[]" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="sale_amount">Sale Amount</label>
+                            <input type="number" class="form-control" name="sale_amount[]" />
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="tax_paid">Tax Paid</label>
+                            <input type="number" class="form-control" name="tax_paid[]" />
+                        </div>
+                    </div>
+                </div>
+            `);
+            break;
+        // Add more cases for other asset types as needed
+    }
+
     });
 });
 
