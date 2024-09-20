@@ -4,8 +4,8 @@
     
  <div class="content-wrapper">        
         
-        {{-- step3 card --}}
-        <div class="card" id="Step3" style="display: block">
+        {{-- step31 card --}}
+        <div class="card" id="Step31" style="display: block">
             <div class="card-body">
                 <h4 class="card-title">Assets Sold</h4>
                 {{-- <p class="card-description"> </p> --}}
@@ -33,21 +33,6 @@
 
                         {{-- add buttons --}}
                         <div class="row">
-
-                            <div class="col-md-3">
-                                {{-- <button id="add-asset-bought" type="button" class="btn btn-primary mt-4">Add Assets Bought this Year</button> --}}
-                            </div>
-                
-                            {{-- <div class="col-md-3">
-                                <button id="add-asset-sold" type="button" class="btn btn-primary mt-4">Add Assets Sold this Year</button>
-                            </div> --}}
-
-                        </div>
-                        <br>
-
-                        {{-- <div id="assets-bought-fields-wrapper">
-                            <!-- This is where cloned asset fields will be appended -->
-                        </div> --}}
 
                         <div id="assets-sold-fields-wrapper">
                             <!-- This is where cloned asset fields for sold assets will be appended -->
@@ -98,7 +83,7 @@
                         <div id="sold-add-div" class="col-md-3">
                             {{-- <button id="bought-add-btn" type="button" class="btn btn-primary mt-4">Add More Assets </button> --}}
 
-                            <button id="sold-add-btn" type="button" class="btn btn-info mt-4">Add More Assets Sold this Year</button>
+                            <button id="sold-add-btn" type="button" class="btn btn-primary mt-4">Add More Assets </button>
 
                         </div>
 
@@ -131,13 +116,13 @@
 
                 <br>
                 <div class="col-12 grid-margin">
-                    <button type="button" id="btn13" class="btn btn-info mr-2">Back </button>
-                    <button type="button" id="btn3" class="btn btn-primary mr-2">Next </button>
+                    <button type="button" id="btn131" class="btn btn-info mr-2">Back </button>
+                    <button type="button" id="btn31" class="btn btn-primary mr-2">Next </button>
                 </div>
 
             </div>
         </div>
-        {{-- step3 card end --}}
+        {{-- step31 card end --}}
     
     
     
