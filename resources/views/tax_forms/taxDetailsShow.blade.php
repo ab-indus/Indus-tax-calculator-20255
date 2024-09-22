@@ -277,7 +277,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="commission_life_held">Commission Life Held</label>
+                    <label for="commission_life_held">Commission Life Tax Withheld</label>
                     <input type="text" class="form-control" id="commission_life_held" value="{{ $taxForm->commission_life_held }}">
                 </div>
             </div>
@@ -291,7 +291,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="commission_non_life_held">Commission Non-Life Held</label>
+                    <label for="commission_non_life_held">Commission Non-Life Tax Withheld</label>
                     <input type="text" class="form-control" id="commission_non_life_held" value="{{ $taxForm->commission_non_life_held }}">
                 </div>
             </div>
@@ -303,7 +303,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="commission_ad_held">Commission AD Held</label>
+                    <label for="commission_ad_held">Commission AD Tax Withheld</label>
                     <input type="text" class="form-control" id="commission_ad_held" value="{{ $taxForm->commission_ad_held }}">
                 </div>
             </div>
@@ -317,7 +317,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="commission_other_held">Commission Other Held</label>
+                    <label for="commission_other_held">Commission Other Tax Withheld</label>
                     <input type="text" class="form-control" id="commission_other_held" value="{{ $taxForm->commission_other_held }}">
                 </div>
             </div>
@@ -329,7 +329,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="freelance_pak_held">Freelance Pakistan Held</label>
+                    <label for="freelance_pak_held">Freelance Pakistan Tax Withheld</label>
                     <input type="text" class="form-control" id="freelance_pak_held" value="{{ $taxForm->pak_withheld }}">
                 </div>
             </div>
@@ -343,7 +343,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="freelance_out_held">Freelance Outside Pakistan Held</label>
+                    <label for="freelance_out_held">Freelance Outside Pakistan Tax Withheld</label>
                     <input type="text" class="form-control" id="freelance_out_held" value="{{ $taxForm->abroad_withheld }}">
                 </div>
             </div>
@@ -355,7 +355,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="pension1_held">Pension 1 Held</label>
+                    <label for="pension1_held">Pension 1 Tax Withheld</label>
                     <input type="text" class="form-control" id="pension1_held" value="{{ $taxForm->pension1_held }}">
                 </div>
             </div>
@@ -369,7 +369,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="bonds_held">Bonds Held</label>
+                    <label for="bonds_held">Bonds Tax Withheld</label>
                     <input type="text" class="form-control" id="bonds_held" value="{{ $taxForm->bonds_held }}">
                 </div>
             </div>
@@ -381,7 +381,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="dividend_held">Dividend Held</label>
+                    <label for="dividend_held">Dividend Tax Withheld</label>
                     <input type="text" class="form-control" id="dividend_held" value="{{ $taxForm->dividend_held }}">
                 </div>
             </div>
@@ -395,7 +395,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="debt_held">Debt Held</label>
+                    <label for="debt_held">Debt Tax Withheld</label>
                     <input type="text" class="form-control" id="debt_held" value="{{ $taxForm->debt_held }}">
                 </div>
             </div>
@@ -407,7 +407,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="asset_sale_held">Asset Sale Held</label>
+                    <label for="asset_sale_held">Asset Sale Tax Withheld</label>
                     <input type="text" class="form-control" id="asset_sale_held" value="{{ $taxForm->asset_sale_held }}">
                 </div>
             </div>
@@ -421,7 +421,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="rental_ag_held">Rental Agriculture Held</label>
+                    <label for="rental_ag_held">Rental Agriculture Tax Withheld</label>
                     <input type="text" class="form-control" id="rental_ag_held" value="{{ $taxForm->rental_ag_held }}">
                 </div>
             </div>
@@ -433,7 +433,7 @@
             </div>
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="rental_no_held">Rental Non-Agriculture Held</label>
+                    <label for="rental_no_held">Rental Non-Agriculture Tax Withheld</label>
                     <input type="text" class="form-control" id="rental_no_held" value="{{ $taxForm->rental_no_held }}">
                 </div>
             </div>
