@@ -15,6 +15,8 @@ use Illuminate\Support\Facades\Mail;
 use App\Models\Setting;
 use App\Models\FbrExpense;
 use App\Models\CashFbr;
+use App\Models\AssetBought;
+
 
 
 
@@ -275,6 +277,23 @@ class TaxFormController extends Controller
         $cashTransaction->save();
 
     
+         // Iterate over each asset type and create a new record for each
+        foreach ($request->asset_type as $index => $assetType) {
+            // Create a new asset bought record
+            AssetBought::create([
+                'fbr_tax_id' => $model->id, // Assign the FBR tax ID from $model->id
+                'asset_type' => $assetType,
+                'details' => $request->details[$index] ?? null, // Optional field
+                'purchase_amount' => $request->purchase_amount[$index],
+                'quantity' => $request->quantity[$index] ?? null, // Optional field
+                'registration_number' => $request->registration_number[$index] ?? null, // Optional field
+                'make' => $request->make[$index] ?? null, // Optional field
+                'model' => $request->model[$index] ?? null, // Optional field
+                'tax_paid_on_purchase' => $request->tax_paid_on_purchase[$index] ?? null, // Optional field
+                'area' => $request->area[$index] ?? null, // Optional field
+                'location' => $request->location[$index] ?? null, // Optional field
+            ]);
+        }
         
 
         $data = FbrTax::find($model->id);

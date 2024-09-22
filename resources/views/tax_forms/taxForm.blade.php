@@ -1534,7 +1534,7 @@ $(document).ready(function() {
         
         
         
-                        </div>
+                        </div>  
                         {{-- assets box end --}}
         
         
@@ -1877,7 +1877,9 @@ $(document).ready(function() {
                     </div>
     
                 </div>
-            </div>
+            </div>             </div>
+
+            {{-- ss --}}
             {{-- step31 card end --}}
         
         
