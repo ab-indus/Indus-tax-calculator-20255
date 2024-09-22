@@ -16,6 +16,8 @@ use App\Models\Setting;
 use App\Models\FbrExpense;
 use App\Models\CashFbr;
 use App\Models\AssetBought;
+use App\Models\AssetSold;
+
 
 
 
@@ -33,7 +35,7 @@ class TaxFormController extends Controller
     
     public function taxDetail($id){
         // $taxForm = FbrTax::findOrFail($id);
-        $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans')->findOrFail($id);
+        $taxForm = FbrTax::with('fbrBank', 'assets', 'fbrLoans', 'assetsBought', 'assetsSold')->findOrFail($id);
 
         return view('tax_forms.taxDetailsShow',compact('taxForm'));
     }
@@ -51,7 +53,7 @@ class TaxFormController extends Controller
 
     public function taxFormStore(Request $request)
     {
-        dd($request);
+        // dd($request);
         // Validate the request data
         $validatedData = $request->validate([
             'name' => 'nullable|string|max:255',
@@ -276,44 +278,50 @@ class TaxFormController extends Controller
 
         $cashTransaction->save();
 
-    
-         // Iterate over each asset type and create a new record for each
-        foreach ($request->asset_type as $index => $assetType) {
-            // Create a new asset bought record
-            AssetBought::create([
-                'fbr_tax_id' => $model->id, // Assign the FBR tax ID from $model->id
-                'asset_type' => $assetType,
-                'details' => $request->details[$index] ?? null, // Optional field
-                'purchase_amount' => $request->purchase_amount[$index],
-                'quantity' => $request->quantity[$index] ?? null, // Optional field
-                'registration_number' => $request->registration_number[$index] ?? null, // Optional field
-                'make' => $request->make[$index] ?? null, // Optional field
-                'model' => $request->model[$index] ?? null, // Optional field
-                'tax_paid_on_purchase' => $request->tax_paid_on_purchase[$index] ?? null, // Optional field
-                'area' => $request->area[$index] ?? null, // Optional field
-                'location' => $request->location[$index] ?? null, // Optional field
-            ]);
-        }
+        
+         
+        if (!empty($request->asset_type) && is_array($request->asset_type)) {
+                // Iterate over each asset type and create a new record for each
+            foreach ($request->asset_type as $index => $assetType) {
+                // Create a new asset bought record
+                AssetBought::create([
+                    'fbr_tax_id' => $model->id, // Assign the FBR tax ID from $model->id
+                    'asset_type' => $assetType,
+                    'details' => $request->details[$index] ?? null, // Optional field
+                    'purchase_amount' => $request->purchase_amount[$index],
+                    'quantity' => $request->quantity[$index] ?? null, // Optional field
+                    'registration_number' => $request->registration_number[$index] ?? null, // Optional field
+                    'make' => $request->make[$index] ?? null, // Optional field
+                    'model' => $request->model[$index] ?? null, // Optional field
+                    'tax_paid_on_purchase' => $request->tax_paid_on_purchase[$index] ?? null, // Optional field
+                    'area' => $request->area[$index] ?? null, // Optional field
+                    'location' => $request->location[$index] ?? null, // Optional field
+                ]);
+            }
+        }   
 
-           // Loop through sold_asset_type array (assuming other arrays follow the same count)
-        foreach ($request->sold_asset_type as $index => $assetType) {
-            AssetSold::create([
-                'fbr_tax_id' => $model->id,  // Using the FBR tax ID from the model
+        
+        if (!empty($request->sold_asset_type) && is_array($request->sold_asset_type)) {
+            // Loop through sold_asset_type array (assuming other arrays follow the same count)
+            foreach ($request->sold_asset_type as $index => $assetType) {
+                AssetSold::create([
+                    'fbr_tax_id' => $model->id,  // Using the FBR tax ID from the model
 
-                // Getting values from the respective arrays using the $index
-                'sold_asset_type' => $assetType,
-                'purchase_amount_sold' => $request->purchase_amount_sold[$index] ?? null,
-                'sale_price_sold' => $request->sale_price_sold[$index] ?? null,
-                'tax_paid_on_sold' => $request->tax_paid_on_sold[$index] ?? null,
-                'tax_paid_on_sale_sold' => $request->tax_paid_on_sale_sold[$index] ?? null,
-                'location_sold' => $request->location_sold[$index] ?? null,
-                'registration_number_sold' => $request->registration_number_sold[$index] ?? null,
-                'make_sold' => $request->make_sold[$index] ?? null,
-                'model_sold' => $request->model_sold[$index] ?? null,
-                'quantity_sold' => $request->quantity_sold[$index] ?? null,
-                'details_sold' => $request->details_sold[$index] ?? null,
-                'area_sold' => $request->area_sold[$index] ?? null,
-            ]);
+                    // Getting values from the respective arrays using the $index
+                    'sold_asset_type' => $assetType,
+                    'purchase_amount_sold' => $request->purchase_amount_sold[$index] ?? null,
+                    'sale_price_sold' => $request->sale_price_sold[$index] ?? null,
+                    'tax_paid_on_sold' => $request->tax_paid_on_sold[$index] ?? null,
+                    'tax_paid_on_sale_sold' => $request->tax_paid_on_sale_sold[$index] ?? null,
+                    'location_sold' => $request->location_sold[$index] ?? null,
+                    'registration_number_sold' => $request->registration_number_sold[$index] ?? null,
+                    'make_sold' => $request->make_sold[$index] ?? null,
+                    'model_sold' => $request->model_sold[$index] ?? null,
+                    'quantity_sold' => $request->quantity_sold[$index] ?? null,
+                    'details_sold' => $request->details_sold[$index] ?? null,
+                    'area_sold' => $request->area_sold[$index] ?? null,
+                ]);
+            }
         }
         
 

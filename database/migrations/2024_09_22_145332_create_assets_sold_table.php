@@ -44,7 +44,6 @@ return new class extends Migration
             $table->string('quantity_sold')->nullable(); // Quantity for assets like gold
             $table->string('details_sold')->nullable(); // Additional details for assets
             $table->string('area_sold')->nullable(); // Area for real estate
-            $table->timestamps(); // Timestamps for created_at and updated_at
 
             
             $table->timestamps();

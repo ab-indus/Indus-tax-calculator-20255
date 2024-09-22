@@ -526,10 +526,10 @@
  </div></div>
  {{-- inflow card end --}}
 
-<div class="card my-2" id="cloneILPContainer">
+<div class="card my-2" id="cloneILPContainer" style="display: none">
     <div class="card-body">
 
-        <h4 class="card-title">Assets Details </h4>
+        <h4 class="card-title">Assets Details old</h4>
          <p class="card-description"></p>
 
          <div class="table-responsive">
@@ -549,6 +549,100 @@
                         <td>{{ $asset->purchase_date }}</td>
                         <td>{{ $asset->asset_type }}</td>
                         <td>{{ $asset->timeLine }}</td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+ </div></div>
+ {{-- assets card end --}}
+
+
+<div class="card my-2" id="cloneILPContainer" >
+    <div class="card-body">
+
+        <h4 class="card-title">Assets Sold </h4>
+         <p class="card-description"></p>
+
+         <div class="table-responsive">
+         <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th><h6 class="card-title">Asset Type</h6></th>
+                    <th><h6 class="card-title">Purchase Amount</h6></th>
+                    <th><h6 class="card-title">Sale Price</h6></th>
+                    <th><h6 class="card-title">Tax Paid on Sold</h6></th>
+                    <th><h6 class="card-title">Tax Paid on Sale</h6></th>
+                    <th><h6 class="card-title">Location</h6></th>
+                    <th><h6 class="card-title">Registration Number</h6></th>
+                    <th><h6 class="card-title">Make</h6></th>
+                    <th><h6 class="card-title">Model</h6></th>
+                    <th><h6 class="card-title">Quantity</h6></th>
+                    <th><h6 class="card-title">Details</h6></th>
+                    <th><h6 class="card-title">Area</h6></th>                 
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($taxForm->assetsSold as $assetSold)
+                    <tr>
+                        <td>{{ $assetSold->sold_asset_type }}</td>
+                        <td>{{ $assetSold->purchase_amount_sold }}</td>
+                        <td>{{ $assetSold->sale_price_sold }}</td>
+                        <td>{{ $assetSold->tax_paid_on_sold }}</td>
+                        <td>{{ $assetSold->tax_paid_on_sale_sold }}</td>
+                        <td>{{ $assetSold->location_sold }}</td>
+                        <td>{{ $assetSold->registration_number_sold }}</td>
+                        <td>{{ $assetSold->make_sold }}</td>
+                        <td>{{ $assetSold->model_sold }}</td>
+                        <td>{{ $assetSold->quantity_sold }}</td>
+                        <td>{{ $assetSold->details_sold }}</td>
+                        <td>{{ $assetSold->area_sold }}</td>                     
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
+
+ </div></div>
+ {{-- assets card end --}}
+
+
+ <div class="card my-2" id="cloneILPContainer" >
+    <div class="card-body">
+
+        <h4 class="card-title">Assets Bought</h4>
+         <p class="card-description"></p>
+
+         <div class="table-responsive">
+         <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th><h6 class="card-title">Asset Type</h6></th>
+                    <th><h6 class="card-title">Purchase Amount</h6></th>
+                    <th><h6 class="card-title">Area</h6></th>
+                    <th><h6 class="card-title">Location</h6></th>
+                    <th><h6 class="card-title">Tax Paid on Purchase</h6></th>
+                    <th><h6 class="card-title">Registration Number</h6></th>
+                    <th><h6 class="card-title">Make</h6></th>
+                    <th><h6 class="card-title">Model</h6></th>
+                    <th><h6 class="card-title">Quantity</h6></th>
+                    <th><h6 class="card-title">Details</h6></th>                
+                </tr>
+            </thead>
+            <tbody>
+                @foreach($taxForm->assetsBought as $assetBought)
+                    <tr>
+                        <td>{{ $assetBought->asset_type }}</td>
+                        <td>{{ $assetBought->purchase_amount }}</td>
+                        <td>{{ $assetBought->area }}</td>
+                        <td>{{ $assetBought->location }}</td>
+                        <td>{{ $assetBought->tax_paid_on_purchase }}</td>
+                        <td>{{ $assetBought->registration_number }}</td>
+                        <td>{{ $assetBought->make }}</td>
+                        <td>{{ $assetBought->model }}</td>
+                        <td>{{ $assetBought->quantity }}</td>
+                        <td>{{ $assetBought->details }}</td>                       
                     </tr>
                 @endforeach
             </tbody>

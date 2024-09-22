@@ -1519,7 +1519,9 @@ $(document).ready(function() {
                                 </div>
         
                    
-        
+                               
+
+
         
         
         
@@ -1649,8 +1651,17 @@ $(document).ready(function() {
                                     <input type="number" class="form-control" name="tax_paid_on_purchase[]" />
                                 </div>
                             </div>
+
+
+                                <input name="registration_number[]" type="text"  hidden>
+                                <input name="make[]" type="text"  hidden>
+                                <input name="model[]" type="text"  hidden>
+                                <input name="quantity[]" type="text"  hidden>
+                                <input name="details[]" type="text"  hidden>
         
                         </div>
+
+
                     `);
                     break;
                 case 'Motor Cycle/Cars':
@@ -1686,7 +1697,15 @@ $(document).ready(function() {
                                     <input type="number" class="form-control" name="tax_paid_on_purchase[]" />
                                 </div>
                             </div>
+
+                                <input name="area[]" type="text"   hidden>
+                                <input name="location[]" type="text"  hidden>
+                                <input name="quantity[]" type="text"  hidden>
+                                <input name="details[]" type="text"  hidden>
                         </div>
+
+                               
+
                     `);
                     break;
                 case 'Gold':
@@ -1705,6 +1724,15 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+                                <input name="area[]" type="text"  hidden>
+                                <input name="location[]" type="text"  hidden>
+                                <input name="tax_paid_on_purchase[]" type="text"  hidden>
+                                <input name="registration_number[]" type="text"  hidden>
+                                <input name="make[]" type="text"  hidden>
+                                <input name="model[]" type="text"  hidden>
+                                <input name="details[]" type="text"  hidden>
+
                     `);
                     break;
                 case 'Precious Processions':
@@ -1729,6 +1757,15 @@ $(document).ready(function() {
                             </div>
                            
                         </div>
+
+                                <input name="area[]" type="text"  hidden>
+                                <input name="location[]" type="text"  hidden>
+                                <input name="tax_paid_on_purchase[]" type="text"  hidden>
+                                <input name="registration_number[]" type="text"  hidden>
+                                <input name="make[]" type="text"  hidden>
+                                <input name="model[]" type="text"  hidden>
+                                <input name="quantity[]" type="text"  hidden>
+
                     `);
                     break;
         
@@ -1749,6 +1786,16 @@ $(document).ready(function() {
                           
         
                         </div>
+
+                                <input name="area[]" type="text"  hidden>
+                                <input name="location[]" type="text"  hidden>
+                                <input name="tax_paid_on_purchase[]" type="text"  hidden>
+                                <input name="registration_number[]" type="text"  hidden>
+                                <input name="make[]" type="text"  hidden>
+                                <input name="model[]" type="text"  hidden>
+                                <input name="quantity[]" type="text"  hidden>
+                                <input name="details[]" type="text"  hidden>
+
                     `);
                     break;
                 // Add more cases for other asset types as needed
@@ -1797,7 +1844,11 @@ $(document).ready(function() {
     
                             {{-- asset-bought-box --}}
     
-    
+                          
+
+                         
+
+
        
     
     
@@ -1985,6 +2036,14 @@ $(document).ready(function() {
     
                             </div>
                         </div>
+
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="details_sold[]" type="text" hidden  >
+
+
                     `);
                     break;
                 case 'Motorcycle /Car':
@@ -2015,6 +2074,14 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sale_sold[]" type="text" hidden  id="">
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="details_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+
                     `);
                     break;
                 case 'Gold':
@@ -2037,6 +2104,17 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sale_sold[]" type="text" hidden  id="">
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="details_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+
+
                     `);
                     break;
                 case 'Precious Possessions':
@@ -2055,6 +2133,18 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+
+                            <input name="sale_price_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sale_sold[]" type="text" hidden  id="">
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+
                     `);
                     break;
                 // Continue similarly for other cases...
@@ -2085,6 +2175,16 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sale_sold[]" type="text" hidden  id="">
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+
                     `);
                     break;
     
@@ -2104,6 +2204,17 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+                            <input name="sale_price_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sale_sold[]" type="text" hidden  id="">
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+
                     `);
                     break; 
                     case 'House Hold Effect':
@@ -2121,6 +2232,19 @@ $(document).ready(function() {
                                 </div>
                             </div>
                         </div>
+
+                        <input name="purchase_amount_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+                            <input name="tax_paid_on_sale_sold[]" type="text" hidden  id="">
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="details_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+
+
                     `);
                     break;
     
@@ -2146,7 +2270,7 @@ $(document).ready(function() {
     
                                 <div class="form-group">
                                     <label for="tax_paid_on_sale_sold">Tax Paid</label>
-                                    <input type="number" class="form-control" name="tax_paid_on_sold[]" />
+                                    <input type="number" class="form-control" name="tax_paid_on_sale_sold[]" />
                                 </div>
     
     
@@ -2155,6 +2279,17 @@ $(document).ready(function() {
          
     
                         </div>
+
+                            <input name="location_sold[]" type="text" hidden  id="">
+                            <input name="registration_number_sold[]" type="text" hidden  id="">
+                            <input name="make_sold[]" type="text" hidden  >
+                            <input name="quantity_sold[]" type="text" hidden  >
+                            <input name="model_sold[]" type="text" hidden  >
+                            <input name="area_sold[]" type="text" hidden  >
+                            <input name="tax_paid_on_sold[]" type="text" hidden  id="">
+
+
+
                     `);
                     break;
                 // ... Continue for the other asset types
