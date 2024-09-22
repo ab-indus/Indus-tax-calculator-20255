@@ -1760,6 +1760,7 @@ $(document).ready(function() {
         </script>
 
 
+
             {{-- step31 card --}}
             <div class="card" id="Step31" style="display: none">
                 <div class="card-body">
@@ -2050,7 +2051,7 @@ $(document).ready(function() {
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="amount_sold">Amount</label>
-                                    <input type="number" class="form-control" name="amount_sold[]" />
+                                    <input type="number" class="form-control" name="purchase_amount_sold[]" />
                                 </div>
                             </div>
                         </div>
@@ -2074,7 +2075,7 @@ $(document).ready(function() {
                                 </div>
                                 <div class="form-group">
                                     <label for="amount_sold">Purchase Amount</label>
-                                    <input type="number" class="form-control" name="amount_sold[]" />
+                                    <input type="number" class="form-control" name="purchase_amount_sold[]" />
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -2099,7 +2100,7 @@ $(document).ready(function() {
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="amount_sold">Amount</label>
-                                    <input type="number" class="form-control" name="amount_sold[]" />
+                                    <input type="number" class="form-control" name="purchase_amount_sold[]" />
                                 </div>
                             </div>
                         </div>
@@ -2116,7 +2117,7 @@ $(document).ready(function() {
                             <div class="col-md-6">
                                 <div class="form-group">
                                     <label for="amount_sold">Sale Amount</label>
-                                    <input type="number" class="form-control" name="sale_amount_sold[]" />
+                                    <input type="number" class="form-control" name="sale_price_sold[]" />
                                 </div>
                             </div>
                         </div>
@@ -2134,7 +2135,7 @@ $(document).ready(function() {
                                 </div>
                                 <div class="form-group">
                                     <label for="amount_sold">Purchase Amount</label>
-                                    <input type="number" class="form-control" name="amount_sold[]" />
+                                    <input type="number" class="form-control" name="purchase_amount_sold[]" />
                                 </div>
                             </div>
                             <div class="col-md-6">
@@ -2145,7 +2146,7 @@ $(document).ready(function() {
     
                                 <div class="form-group">
                                     <label for="tax_paid_on_sale_sold">Tax Paid</label>
-                                    <input type="number" class="form-control" name="tax_paid_sold[]" />
+                                    <input type="number" class="form-control" name="tax_paid_on_sold[]" />
                                 </div>
     
     
