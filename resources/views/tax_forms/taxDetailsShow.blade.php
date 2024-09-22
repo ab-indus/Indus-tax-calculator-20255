@@ -265,7 +265,7 @@
         <div class="row">
             <div class="col-md-3">
                 <div class="form-group">
-                    <label for="funds_received_abroad">Funds Received Abroad</label>
+                    <label for="funds_received_abroad">Foreign Remittance from friends and family</label>
                     <input type="text" class="form-control" id="funds_received_abroad" value="{{ $taxForm->funds_received_abroad }}">
                 </div>
             </div>
